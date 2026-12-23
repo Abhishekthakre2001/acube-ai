@@ -39,6 +39,7 @@ import "./globals.css";
 import ThemeProvider from "../src/components/providers/theme-provider";
 import SiteLoader from "../src/components/ui/Loader";
 import SiteLayout from "../src/components/layout/site-layout";
+import CookieConsent from "@/src/components/CookieConsent";
 
 export const metadata: Metadata = {
   title: {
@@ -67,6 +68,7 @@ export default function RootLayout({
       <body>
         <ThemeProvider>
           <SiteLoader />
+          <CookieConsent />
           <SiteLayout>{children}</SiteLayout>
         </ThemeProvider>
       </body>
