@@ -182,3 +182,12 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/*  */
+.edu-hand {
+  font-family: "Cinzel", serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+}

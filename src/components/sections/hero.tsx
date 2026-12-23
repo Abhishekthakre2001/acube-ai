@@ -580,8 +580,8 @@ export default function AcubeBotHero() {
   const found = ideas.find((idea) => idea.match.test(query.problem));
   const reply =
     mode !== "answer" ? "Hi, I’m the Acube AI assistant. What problem can we solve for you?"
-    : found ? found.plan
-    : "That one deserves a closer look. Book a consultation and our team will map a solution with you.";
+      : found ? found.plan
+        : "That one deserves a closer look. Book a consultation and our team will map a solution with you.";
 
   const ask = (problem: string) => {
     if (!problem.trim()) return;
@@ -612,49 +612,107 @@ export default function AcubeBotHero() {
 
   const puff = "absolute rounded-full border border-gold/50 bg-surface";
 
+  const rotating = ["DESIGN", "DEVELOP", "DEPLOY", "SCALE", "MAINTAIN", "REPEAT"];
+
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(() => setActive((n) => (n + 1) % rotating.length), 2000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const previous = (active + rotating.length - 1) % rotating.length;
+
   return (
     <section className={`${manrope.className} relative isolate flex h-[calc(100svh-85px)] max-h-screen flex-col items-center overflow-hidden px-5 py-4 text-center`}>
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/4 -z-10 h-[420px] w-[700px] max-w-full -translate-x-1/2 rounded-full bg-gold/20 blur-[140px]" />
 
       <div className="grid min-h-0 w-full max-w-7xl flex-1 grid-rows-[auto_minmax(0,1fr)] gap-2 lg:grid-cols-2 lg:grid-rows-[minmax(0,1fr)] lg:gap-10">
-        <div className="lg:self-center lg:text-left">
-          <h1 className={`${sora.className} text-[clamp(1.5rem,min(4.6vw,7.5svh),4.25rem)] font-extralight leading-[1.15] tracking-tight`}>
-            Bring us the problem. Acube AI thinks it through.
+        <div className="flex flex-col items-center text-center lg:items-start lg:self-center lg:text-left">
+          <h1 className={`${sora.className} tracking-tight`}>
+            <span className="edu-hand block text-5xl font-extralight leading-snug">
+              Bring us the problem.
+              <br />
+              Acube AI thinks it through.
+            </span>
+
+            <span className="sr-only">Design, develop, deploy, scale, maintain, repeat.</span>
+
+            <span
+              aria-hidden="true"
+              className="mt-2 grid overflow-hidden text-[clamp(2.5rem,min(6.5vw,11svh),5.5rem)] font-medium leading-[1.2] lg:mt-5"
+            >
+              {rotating.map((word, n) => (
+                <span
+                  key={word}
+                  className={`col-start-1 row-start-1 bg-gradient-to-r from-[var(--gradient-from)] via-[var(--gradient-via)] to-[var(--gradient-to)] bg-clip-text text-transparent transition duration-500 ease-out ${n === active
+                    ? "translate-y-0 opacity-100"
+                    : n === previous
+                      ? "-translate-y-full opacity-0"
+                      : "translate-y-full opacity-0"
+                    }`}
+                >
+                  {word}
+                </span>
+              ))}
+            </span>
           </h1>
-          <p className="mt-4 hidden max-w-lg text-lg leading-8 text-muted lg:block">
+
+          <div aria-hidden="true" className="mt-2 flex w-48 gap-1.5 lg:w-80">
+            {rotating.map((word, n) => (
+              <span
+                key={word}
+                className={`h-1 flex-1 rounded-full transition-colors duration-500 ${n <= active ? "bg-gold" : "bg-gold/20"}`}
+              />
+            ))}
+          </div>
+
+          <p className="mt-7 hidden max-w-md text-lg leading-8 text-muted lg:block">
             We design and build AI, analytics and automation software for enterprises.
           </p>
-          <div className="mt-3 flex justify-center gap-6 text-sm font-bold text-accent lg:mt-8 lg:justify-start lg:text-base">
-            <Link href="/contact" className="hover:underline">Schedule a consultation</Link>
-            <Link href="/solutions" className="hover:underline">Explore solutions</Link>
+
+          <div className="mt-4 flex flex-wrap justify-center gap-3 lg:mt-8 lg:justify-start">
+            <Link
+              href="/contact"
+              className="btn-gold rounded-full px-5 py-2.5 text-sm font-bold shadow-lg shadow-gold/30 transition hover:-translate-y-0.5 lg:px-7 lg:py-3.5"
+            >
+              Schedule a consultation
+            </Link>
+            <Link
+              href="/solutions"
+              className="rounded-full border border-border bg-surface/70 px-5 py-2.5 text-sm font-bold backdrop-blur transition-colors hover:border-gold lg:px-7 lg:py-3.5"
+            >
+              Explore solutions
+            </Link>
           </div>
         </div>
 
         <div className="flex min-h-0 flex-col">
 
-      {/* Thought cloud while thinking, typed reply afterwards */}
-      <div className="mt-3 flex h-24 w-full shrink-0 items-center justify-center">
-        {mode === "thinking" ? (
-          <div role="status" className="relative flex h-14 w-32 items-center justify-center rounded-full border border-gold/50 bg-surface">
-            <span aria-hidden className={`${puff} -top-4 left-5 h-10 w-10 border-b-0`} />
-            <span aria-hidden className={`${puff} -top-6 left-12 h-12 w-12 border-b-0`} />
-            <span aria-hidden className={`${puff} -bottom-3 right-5 h-3 w-3`} />
-            <span aria-hidden className={`${puff} -bottom-6 right-2 h-2 w-2`} />
-            <span className="sr-only">Thinking</span>
-            {[0, 150, 300].map((delay) => (
-              <span key={delay} aria-hidden style={{ animationDelay: `${delay}ms` }} className="relative mx-1 h-2.5 w-2.5 animate-bounce rounded-full bg-gold" />
-            ))}
+          {/* Thought cloud while thinking, typed reply afterwards */}
+          <div className="mt-3 flex h-24 w-full shrink-0 items-center justify-center">
+            {mode === "thinking" ? (
+              <div role="status" className="relative flex h-14 w-32 items-center justify-center rounded-full border border-gold/50 bg-surface">
+                <span aria-hidden className={`${puff} -top-4 left-5 h-10 w-10 border-b-0`} />
+                <span aria-hidden className={`${puff} -top-6 left-12 h-12 w-12 border-b-0`} />
+                <span aria-hidden className={`${puff} -bottom-3 right-5 h-3 w-3`} />
+                <span aria-hidden className={`${puff} -bottom-6 right-2 h-2 w-2`} />
+                <span className="sr-only">Thinking</span>
+                {[0, 150, 300].map((delay) => (
+                  <span key={delay} aria-hidden style={{ animationDelay: `${delay}ms` }} className="relative mx-1 h-2.5 w-2.5 animate-bounce rounded-full bg-gold" />
+                ))}
+              </div>
+            ) : (
+              <div className="max-w-lg rounded-3xl border border-gold/50 bg-surface px-5 py-3 text-sm shadow-xl shadow-gold/20 sm:text-base">
+                <span className="sr-only" aria-live="polite">{reply}</span>
+                <span aria-hidden>
+                  {reply.slice(0, typed)}
+                  {typed < reply.length && <span className="ml-0.5 inline-block h-4 w-0.5 animate-pulse bg-gold align-middle" />}
+                </span>
+              </div>
+            )}
           </div>
-        ) : (
-          <div className="max-w-lg rounded-3xl border border-gold/50 bg-surface px-5 py-3 text-sm shadow-xl shadow-gold/20 sm:text-base">
-            <span className="sr-only" aria-live="polite">{reply}</span>
-            <span aria-hidden>
-              {reply.slice(0, typed)}
-              {typed < reply.length && <span className="ml-0.5 inline-block h-4 w-0.5 animate-pulse bg-gold align-middle" />}
-            </span>
-          </div>
-        )}
-      </div>
 
           <Bot mode={mode} />
         </div>
