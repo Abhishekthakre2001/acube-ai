@@ -1,4 +1,4 @@
-@import "tailwindcss";
+/* @import "tailwindcss";
 
 :root {
   --background: #ffffff;
@@ -23,4 +23,162 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+} */
+
+
+/* *********************************************************************************************** */
+/* *********************************************************************************************** */
+/* *********************************************************************************************** */
+@import "tailwindcss";
+
+/* Makes dark: utilities follow the .dark class */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+
+  --background: #fbfaf6;
+  --foreground: #17150f;
+  --surface: #ffffff;
+  --surface-secondary: #f3efe4;
+  --border: #e7e0cd;
+  --muted: #6b6456;
+  --accent: #8a6100;            /* dark gold, readable as text */
+  --accent-secondary: #a87800;
+  --navy: #0f0e0b;              /* now a warm black */
+
+  /* Logo golds: use for fills, not small text */
+  --gold: #e9bd3a;
+  --gold-light: #fbe85a;
+  --on-gold: #1a1503;
+
+  --gradient-from: #7a5500;
+  --gradient-via: #9a6c00;
+  --gradient-to: #b08000;       /* for large headings */
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(138, 97, 0, 0.18);
+  --grid-line: rgba(168, 120, 0, 0.1);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #0f0e0b;
+  --foreground: #faf8f0;
+  --surface: #1a1813;
+  --surface-secondary: #242118;
+  --border: #38321f;
+  --muted: #a8a08e;
+  --accent: #f5cf45;
+  --accent-secondary: #fbe85a;
+
+  --gradient-from: #e9bd3a;
+  --gradient-via: #f5d448;
+  --gradient-to: #fbe85a;
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(245, 207, 69, 0.16);
+  --grid-line: rgba(245, 207, 69, 0.08);
+}
+
+/* Lets you write bg-surface, text-accent, border-border, bg-gold, etc. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-navy: var(--navy);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-on-gold: var(--on-gold);
+}
+
+/* In base so Tailwind utilities can override these */
+@layer base {
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+  }
+
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: Arial, Helvetica, sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  button, a { -webkit-tap-highlight-color: transparent; }
+  a { text-decoration: none; color: inherit; }
+  button { cursor: pointer; }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--gold);
+    color: var(--on-gold);
+  }
+}
+
+.container-main {
+  width: min(1200px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.section-padding {
+  padding-top: 110px;
+  padding-bottom: 110px;
+}
+
+.gradient-text {
+  background: linear-gradient(110deg, var(--gradient-from), var(--gradient-via), var(--gradient-to));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.btn-gold {
+  background: linear-gradient(110deg, var(--gold), var(--gold-light));
+  color: var(--on-gold);
+  font-weight: 700;
+}
+
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+@media (max-width: 768px) {
+  .container-main { width: min(100% - 32px, 1200px); }
+
+  .section-padding {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

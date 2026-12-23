@@ -1,0 +1,152 @@
+
+{
+  "header": {
+    "eyebrow": "CASE STUDIES",
+    "title": "Real-world impact.",
+    "highlight": "Enterprise transformation.",
+    "description": "Explore how ACUBE AI helps organizations solve complex challenges through intelligent technology, data and engineering.",
+    "tagline": "STRATEGY · ENGINEERING · OUTCOMES"
+  },
+  "studies": [
+    {
+      "slug": "manufacturing",
+      "capabilityOverview": "A unified performance layer for clearer plant visibility, faster exception review and more consistent management reporting.",
+      "industry": "Manufacturing",
+      "category": "MANUFACTURING CASE STUDY",
+      "title": "Connected production intelligence",
+      "summary": "A unified performance layer for clearer plant visibility, faster exception review and more consistent management reporting.",
+      "description": "A unified performance layer for clearer plant visibility, faster exception review and more consistent management reporting.",
+      "brand": "ACUBE AI · ENTERPRISE TRANSFORMATION",
+      "challenge": {
+        "heading": "Creating clarity across a complex operating environment",
+        "description": "Production information was distributed across operational sources and recurring reports, making it difficult for decision-makers to see the same performance picture at the same time."
+      },
+      "services": [
+        "Business Intelligence",
+        "Data Engineering",
+        "Advanced Analytics"
+      ],
+      "deliveryApproach": {
+        "heading": "From operating context to adoptable capability",
+        "description": "A structured delivery path balancing business priorities, technical integration and long-term ownership.",
+        "steps": [
+          "Mapped operational KPIs and decision responsibilities",
+          "Connected priority production and management data sources",
+          "Designed role-based views for plant and leadership teams",
+          "Established governed refresh and exception-review workflows"
+        ]
+      },
+      "outcomes": [
+        "More consistent production visibility",
+        "Faster identification of operational exceptions",
+        "Reduced dependence on manually consolidated reports",
+        "A scalable foundation for additional plant analytics"
+      ]
+    },
+    {
+      "slug": "government",
+      "capabilityOverview": "A governed digital platform connecting program information, field updates and leadership reporting.",
+      "industry": "Government",
+      "category": "GOVERNMENT CASE STUDY",
+      "title": "Digital program oversight",
+      "summary": "A governed digital platform connecting program information, field updates and leadership reporting.",
+      "description": "A governed digital platform connecting program information, field updates and leadership reporting.",
+      "brand": "ACUBE AI · ENTERPRISE TRANSFORMATION",
+      "challenge": {
+        "heading": "Creating clarity across a complex operating environment",
+        "description": "Program information moved through disconnected documents and reporting cycles, limiting traceability and slowing the preparation of reliable oversight views."
+      },
+      "services": [
+        "Enterprise Applications",
+        "Workflow Automation",
+        "Business Intelligence"
+      ],
+      "deliveryApproach": {
+        "heading": "From operating context to adoptable capability",
+        "description": "A structured delivery path balancing business priorities, technical integration and long-term ownership.",
+        "steps": [
+          "Defined program, geography and workflow information models",
+          "Created structured field and administrative data capture",
+          "Built role-specific monitoring and review dashboards",
+          "Added access controls and accountable workflow checkpoints"
+        ]
+      },
+      "outcomes": [
+        "Clearer visibility across program activity",
+        "Improved consistency of field information",
+        "Faster preparation of leadership reviews",
+        "Stronger traceability across reporting workflows"
+      ]
+    },
+    {
+      "slug": "healthcare",
+      "capabilityOverview": "Role-based operational intelligence supporting facility, resource and service coordination.",
+      "industry": "Healthcare",
+      "category": "HEALTHCARE CASE STUDY",
+      "title": "Operational command visibility",
+      "summary": "Role-based operational intelligence supporting facility, resource and service coordination.",
+      "description": "Role-based operational intelligence supporting facility, resource and service coordination.",
+      "brand": "ACUBE AI · ENTERPRISE TRANSFORMATION",
+      "challenge": {
+        "heading": "Creating clarity across a complex operating environment",
+        "description": "Operational teams needed a common view of changing facility, service and resource conditions without exposing unnecessary sensitive information."
+      },
+      "services": [
+        "Cloud Data Platforms",
+        "Business Intelligence",
+        "Enterprise Integration"
+      ],
+      "deliveryApproach": {
+        "heading": "From operating context to adoptable capability",
+        "description": "A structured delivery path balancing business priorities, technical integration and long-term ownership.",
+        "steps": [
+          "Prioritized operational indicators with stakeholders",
+          "Created privacy-conscious integration and access patterns",
+          "Designed command views around exceptions and ownership",
+          "Introduced repeatable operational review workflows"
+        ]
+      },
+      "outcomes": [
+        "Improved coordination across operational teams",
+        "Faster access to trusted service information",
+        "Clearer exception ownership and follow-up",
+        "A governed base for future healthcare analytics"
+      ]
+    },
+    {
+      "slug": "fintech",
+      "capabilityOverview": "Automated document capture, validation and exception routing with transparent process control.",
+      "industry": "Fintech",
+      "category": "FINTECH CASE STUDY",
+      "title": "Intelligent document workflow",
+      "summary": "Automated document capture, validation and exception routing with transparent process control.",
+      "description": "Automated document capture, validation and exception routing with transparent process control.",
+      "brand": "ACUBE AI · ENTERPRISE TRANSFORMATION",
+      "challenge": {
+        "heading": "Creating clarity across a complex operating environment",
+        "description": "High-volume document handling relied on repetitive review and fragmented handoffs, increasing turnaround time and making exception status difficult to trace."
+      },
+      "services": [
+        "Intelligent Automation",
+        "Enterprise Integration",
+        "Artificial Intelligence"
+      ],
+      "deliveryApproach": {
+        "heading": "From operating context to adoptable capability",
+        "description": "A structured delivery path balancing business priorities, technical integration and long-term ownership.",
+        "steps": [
+          "Mapped document types, validation rules and exceptions",
+          "Combined intelligent extraction with deterministic controls",
+          "Integrated review queues with existing business systems",
+          "Added audit-ready status and exception reporting"
+        ]
+      },
+      "outcomes": [
+        "Reduced repetitive document handling",
+        "Faster routing of complete submissions",
+        "Clearer visibility into exceptions and ownership",
+        "Consistent evidence across processing stages"
+      ]
+    }
+  ]
+}

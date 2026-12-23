@@ -1,0 +1,364 @@
+{
+  "header": {
+    "eyebrow": "Insights",
+    "title": "Ideas for",
+    "highlight": "enterprise transformation",
+    "description": "Practical perspectives on AI, analytics, automation and industrial intelligence.",
+    "tagline": "STRATEGY · ENGINEERING · OUTCOMES"
+  },
+  "posts": [
+    {
+      "category": "ENTERPRISE AI",
+      "title": "From AI experiments to governed enterprise capability",
+      "summary": "Enterprise AI creates value when it moves beyond isolated demonstrations and becomes a trusted part of daily decision-making.",
+      "readTime": "6 min",
+      "url": "/insights/blog/enterprise-ai-roadmap",
+      "slug": "enterprise-ai-roadmap",
+      "date": "August 2026",
+      "author": "Acube AI Insights",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Many organizations have already proved that a language model can summarize a document or answer a question. The harder work is making that capability reliable inside a real operating environment—where permissions, source quality, integration, accountability and cost all matter."
+        },
+        {
+          "type": "heading",
+          "text": "Begin with a decision, not a model"
+        },
+        {
+          "type": "paragraph",
+          "text": "A strong enterprise AI program starts by identifying a high-friction decision or knowledge task. Useful candidates have a clear user group, repeatable inputs, visible delays and an outcome the business can observe. Model selection comes after the workflow and risk have been understood."
+        },
+        {
+          "type": "callout",
+          "text": "A practical first question: Which recurring task consumes expert time because the right information is difficult to find, interpret or apply?"
+        },
+        {
+          "type": "heading",
+          "text": "Ground responses in controlled knowledge"
+        },
+        {
+          "type": "paragraph",
+          "text": "Retrieval-augmented generation can connect AI experiences to policies, manuals, contracts and operational records. The quality of the experience depends less on document volume and more on structure, ownership, access rules and traceability."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Define authoritative sources and document owners.",
+            "Preserve user permissions during retrieval.",
+            "Show citations so answers can be verified.",
+            "Create an escalation path when confidence is insufficient."
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Design governance into the workflow"
+        },
+        {
+          "type": "paragraph",
+          "text": "Governance should not be a separate policy document added after development. It belongs in the product: access controls, prompt and response logging, evaluation criteria, human approval points and defined rules for sensitive information."
+        },
+        {
+          "type": "heading",
+          "text": "Scale through reusable foundations"
+        },
+        {
+          "type": "paragraph",
+          "text": "Once the first use case proves useful, shared services for identity, retrieval, model routing, evaluation and monitoring reduce the effort required for the next assistant. This turns a collection of experiments into a governed capability that can expand safely."
+        },
+        {
+          "type": "heading",
+          "text": "Measure adoption and operational value"
+        },
+        {
+          "type": "paragraph",
+          "text": "Accuracy matters, but it is not the only measure. Track whether people use the system, whether they complete the task faster, how often they need to correct an answer and which knowledge gaps create exceptions. Those signals guide the next improvement cycle."
+        },
+        {
+          "type": "paragraph",
+          "text": "The goal is not more AI. It is a dependable decision capability that fits the organization’s data, controls and people."
+        }
+      ]
+    },
+    {
+      "category": "ANALYTICS",
+      "title": "Designing executive dashboards for action",
+      "summary": "An executive dashboard should shorten the distance between a change in performance and a confident management response.",
+      "readTime": "5 min",
+      "url": "/insights/blog/executive-dashboards",
+      "slug": "executive-dashboards",
+      "date": "August 2026",
+      "author": "Acube AI Insights",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Dashboards often fail because they reproduce every available report on one screen. Senior leaders do not need more charts; they need a shared view of what changed, why it matters and where attention is required."
+        },
+        {
+          "type": "heading",
+          "text": "Start with the management rhythm"
+        },
+        {
+          "type": "paragraph",
+          "text": "Understand the decisions made daily, weekly and monthly. A plant review, finance review and board meeting have different questions and levels of detail. The dashboard should fit that rhythm rather than force leaders into the structure of source systems."
+        },
+        {
+          "type": "heading",
+          "text": "Define a controlled KPI language"
+        },
+        {
+          "type": "paragraph",
+          "text": "Every important metric needs an owner, calculation, refresh frequency, scope and exception rule. Without this foundation, visually polished reports can create disagreement instead of clarity."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Separate outcome KPIs from diagnostic measures.",
+            "Show the target, current position and trend together.",
+            "Make data freshness and scope visible.",
+            "Allow users to trace a number to its source."
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "Design principle: if a visual does not support a decision, diagnosis or action, it probably does not belong on the executive page."
+        },
+        {
+          "type": "heading",
+          "text": "Use exception-led design"
+        },
+        {
+          "type": "paragraph",
+          "text": "Direct attention to the few areas that require intervention. Thresholds, trend breaks and contextual comparisons are more useful than decorative visual density. Drill-through should preserve the path from enterprise view to region, facility, team or transaction."
+        },
+        {
+          "type": "heading",
+          "text": "Connect insight to ownership"
+        },
+        {
+          "type": "paragraph",
+          "text": "A dashboard becomes operational when users can see who owns the response and what happens next. Alerts, comments, workflow links and review notes can connect insight to execution without turning analytics into a separate destination."
+        },
+        {
+          "type": "heading",
+          "text": "Plan adoption as part of the build"
+        },
+        {
+          "type": "paragraph",
+          "text": "Validate definitions with business owners, test pages in real review meetings and remove elements that do not change the conversation. This creates a focused management product rather than another reporting layer."
+        }
+      ]
+    },
+    {
+      "category": "COMPUTER VISION",
+      "title": "Vision AI beyond security monitoring",
+      "summary": "Existing camera networks can become an operational sensing layer when computer vision is connected to the right response workflow.",
+      "readTime": "7 min",
+      "url": "/insights/blog/vision-ai-operations",
+      "slug": "vision-ai-operations",
+      "date": "August 2026",
+      "author": "Acube AI Insights",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Traditional surveillance depends on people watching many feeds and recognizing the few events that matter. Vision AI can continuously detect defined conditions and direct attention to exceptions—but useful deployment requires more than a detection model."
+        },
+        {
+          "type": "heading",
+          "text": "Choose a visible, actionable event"
+        },
+        {
+          "type": "paragraph",
+          "text": "Strong initial use cases have a visually observable condition and a clear response. PPE non-compliance, restricted-area entry, vehicle movement, queue build-up or an unattended object can meet this test when the operating context is stable enough."
+        },
+        {
+          "type": "heading",
+          "text": "Design for the environment"
+        },
+        {
+          "type": "paragraph",
+          "text": "Lighting, weather, camera angle, dust, occlusion and movement patterns directly affect performance. Site assessment and representative video samples are essential before committing to model thresholds or infrastructure."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Review camera position and usable field of view.",
+            "Test normal operations as well as edge conditions.",
+            "Define acceptable false-positive and missed-event rates.",
+            "Plan edge, on-premise or cloud processing around latency and policy."
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "Operational rule: a detection without a defined owner, alert route and response window is only another notification."
+        },
+        {
+          "type": "heading",
+          "text": "Integrate alerts with work"
+        },
+        {
+          "type": "paragraph",
+          "text": "The system should route the right event to the right role with supporting context. Gate events may connect with visitor or vehicle systems; safety events may create an escalation and audit trail; quality events may trigger review at a workstation."
+        },
+        {
+          "type": "heading",
+          "text": "Protect privacy and access"
+        },
+        {
+          "type": "paragraph",
+          "text": "Retention, masking, identity, access and audit requirements need to be established with business, security and legal stakeholders. Processing architecture should minimize unnecessary exposure of video and personal information."
+        },
+        {
+          "type": "heading",
+          "text": "Improve through evidence"
+        },
+        {
+          "type": "paragraph",
+          "text": "Monitor alert quality, operator response and changing site conditions. Feedback from reviewed events creates the evidence needed to tune thresholds, retrain models and expand to additional locations responsibly."
+        }
+      ]
+    },
+    {
+      "category": "INTELLIGENT AUTOMATION",
+      "title": "Building intelligent workflows that people adopt",
+      "summary": "The best automation removes friction while preserving the judgment, visibility and control people need to do their work well.",
+      "readTime": "6 min",
+      "url": "/insights/blog/intelligent-workflows",
+      "slug": "intelligent-workflows",
+      "date": "August 2026",
+      "author": "Acube AI Insights",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Automating a weak process can make its problems move faster. Sustainable improvement begins by understanding the decisions, exceptions and hand-offs that shape the actual workflow—not only the documented procedure."
+        },
+        {
+          "type": "heading",
+          "text": "Map the real process"
+        },
+        {
+          "type": "paragraph",
+          "text": "Observe how work moves across email, spreadsheets, portals and core systems. Identify repeated data entry, waiting time, unclear ownership and manual validation. These are opportunities to redesign the flow before selecting technology."
+        },
+        {
+          "type": "heading",
+          "text": "Separate rules from judgment"
+        },
+        {
+          "type": "paragraph",
+          "text": "Deterministic steps are well suited to workflow automation. Document AI and machine learning can support classification or extraction. Ambiguous, high-risk or policy-sensitive cases should move to a person with the relevant evidence and context."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Automate stable, repeatable decisions first.",
+            "Make exceptions visible instead of hiding them.",
+            "Record why an approval or correction occurred.",
+            "Allow authorized users to recover from a failed step."
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "Adoption signal: users trust automation when it saves effort, explains its status and gives them a clear path for exceptions."
+        },
+        {
+          "type": "heading",
+          "text": "Integrate around a single flow"
+        },
+        {
+          "type": "paragraph",
+          "text": "A successful workflow may connect OCR, approval routing, ERP records, notifications and analytics. Users should experience one coherent process even when several systems provide the underlying services."
+        },
+        {
+          "type": "heading",
+          "text": "Design transparency into every stage"
+        },
+        {
+          "type": "paragraph",
+          "text": "People need to know where a request is, who owns the next action and what information is missing. Management needs cycle time, exception and workload insight. Building this visibility into the workflow improves both adoption and control."
+        },
+        {
+          "type": "heading",
+          "text": "Improve after deployment"
+        },
+        {
+          "type": "paragraph",
+          "text": "Track where cases wait, where users override the system and which exceptions repeat. That evidence supports ongoing simplification and helps the organization decide where additional intelligence will create genuine value."
+        }
+      ]
+    },
+    {
+      "category": "MICROSOFT FABRIC",
+      "title": "Building a business-led data foundation with Microsoft Fabric",
+      "summary": "Microsoft Fabric creates the most value when its unified technology platform is matched by equally clear business ownership, metric definitions and decision priorities.",
+      "readTime": "6 min",
+      "url": "/insights/blog/microsoft-fabric-foundation",
+      "slug": "microsoft-fabric-foundation",
+      "date": "August 2026",
+      "author": "Acube AI Insights",
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Bringing engineering, warehousing, data science and business intelligence into one environment can simplify an enterprise data estate. Technology consolidation alone, however, does not resolve inconsistent definitions, uncertain ownership or reports that do not change decisions."
+        },
+        {
+          "type": "heading",
+          "text": "Begin with priority decisions"
+        },
+        {
+          "type": "paragraph",
+          "text": "Map the management questions that matter across executive, functional and operational teams. Identify the decisions, required evidence, refresh expectations and level of detail before designing workspaces or data products."
+        },
+        {
+          "type": "heading",
+          "text": "Create a governed data-product model"
+        },
+        {
+          "type": "paragraph",
+          "text": "Organize data around durable business domains such as finance, production, sales, people or supply chain. Each data product needs a clear owner, quality expectations, access rules and consumers."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Define authoritative source systems.",
+            "Agree calculation logic for critical KPIs.",
+            "Assign ownership for quality and change.",
+            "Preserve lineage from source to report."
+          ]
+        },
+        {
+          "type": "callout",
+          "text": "Architecture principle: a unified platform should make trusted data easier to discover and reuse—not simply move existing silos into a new location."
+        },
+        {
+          "type": "heading",
+          "text": "Design medallion layers around reuse"
+        },
+        {
+          "type": "paragraph",
+          "text": "Raw, refined and business-ready layers should have a purpose understood by the teams operating them. Reusable transformations and semantic models reduce duplicated logic across dashboards and analytical use cases."
+        },
+        {
+          "type": "heading",
+          "text": "Treat the semantic model as a business contract"
+        },
+        {
+          "type": "paragraph",
+          "text": "Power BI reports become more consistent when shared semantic models provide governed measures, relationships and security. This creates one analytical language while still allowing role-specific experiences."
+        },
+        {
+          "type": "heading",
+          "text": "Operate for adoption and improvement"
+        },
+        {
+          "type": "paragraph",
+          "text": "Monitor data freshness, pipeline reliability, usage and duplicated content. Review whether dashboards are used in real management rhythms and whether new data products shorten the path from question to decision."
+        },
+        {
+          "type": "paragraph",
+          "text": "A business-led Fabric program connects platform architecture to ownership and action. That combination creates the foundation for scalable analytics, forecasting and enterprise AI."
+        }
+      ]
+    }
+  ]
+}
