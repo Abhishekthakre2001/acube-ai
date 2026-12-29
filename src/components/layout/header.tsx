@@ -216,11 +216,7 @@ export default function Header() {
       }}
     >
       {/* MAIN HEADER */}
-      <div
-        className={`container-main flex items-center justify-between transition-all ${
-          scrolled ? "h-[68px]" : "h-[84px]"
-        }`}
-      >
+      <div className="container-main flex h-[84px] items-center justify-between">
         {/* LOGO */}
         <Link
           href="/"
@@ -233,7 +229,15 @@ export default function Header() {
             width={80}
             height={50}
             priority
-            className="h-11 w-auto drop-shadow-[0_4px_12px_rgba(233,189,58,0.45)] transition-transform duration-300 group-hover:scale-105"
+            className="h-11 w-auto drop-shadow-[0_4px_12px_rgba(233,189,58,0.45)] transition-transform duration-300 group-hover:scale-105 dark:hidden"
+          />
+          <Image
+            src="/logo-light.png"
+            alt="ACUBE AI"
+            width={80}
+            height={50}
+            priority
+            className="hidden h-11 w-auto drop-shadow-[0_4px_12px_rgba(233,189,58,0.45)] transition-transform duration-300 group-hover:scale-105 dark:block"
           />
 
           {/* <span className={`${jost.className} leading-none`}>

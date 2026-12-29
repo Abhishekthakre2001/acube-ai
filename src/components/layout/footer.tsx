@@ -95,12 +95,20 @@ export default function Footer() {
               className="inline-flex items-center"
             >
               <Image
-                src="/logo.png"
+                src="/logo-black.png"
                 alt="Acube AI"
                 width={260}
                 height={120}
                 priority
-                className="h-20 w-auto object-contain drop-shadow-[0_4px_12px_rgba(233,189,58,0.4)]"
+                className="h-20 w-auto object-contain drop-shadow-[0_4px_12px_rgba(233,189,58,0.4)] dark:hidden"
+              />
+              <Image
+                src="/logo-light.png"
+                alt="Acube AI"
+                width={260}
+                height={120}
+                priority
+                className="hidden h-20 w-auto object-contain drop-shadow-[0_4px_12px_rgba(233,189,58,0.4)] dark:block"
               />
             </Link>
 
