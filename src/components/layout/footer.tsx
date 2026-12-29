@@ -89,22 +89,33 @@ export default function Footer() {
         {/* Brand and contact */}
         <div className="flex flex-col gap-8 border-b border-border py-12 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <Link href="/" aria-label="Acube AI home" className="inline-flex items-center gap-3">
-              <Image src="/acube-mark.png" alt="" width={38} height={44} className="h-12 w-auto drop-shadow-[0_4px_12px_rgba(233,189,58,0.4)]" />
-              <span className={`${jost.className} leading-none`}>
-                <span className="block text-2xl font-light tracking-[0.18em]">
-                  ACUBE <b className="font-bold text-accent">AI</b>
-                </span>
-                <span className="mt-1.5 block text-[10px] tracking-[0.14em] text-muted">Intelligence. Insight. Action.</span>
-              </span>
+            <Link
+              href="/"
+              aria-label="Acube AI home"
+              className="inline-flex items-center"
+            >
+              <Image
+                src="/logo.png"
+                alt="Acube AI"
+                width={260}
+                height={120}
+                priority
+                className="h-20 w-auto object-contain drop-shadow-[0_4px_12px_rgba(233,189,58,0.4)]"
+              />
             </Link>
+
             <a
               href="https://in.linkedin.com/company/acube-ai"
               target="_blank"
               rel="noopener noreferrer"
               className="group mt-5 flex min-h-11 w-fit items-center gap-3 text-sm text-muted hover:text-accent"
             >
-              <span aria-hidden className={`flex h-10 w-9 items-center justify-center bg-surface-secondary font-bold text-accent group-hover:bg-gold group-hover:text-on-gold ${HEX}`}>in</span>
+              <span
+                aria-hidden
+                className={`flex h-10 w-9 items-center justify-center bg-surface-secondary font-bold text-accent group-hover:bg-gold group-hover:text-on-gold ${HEX}`}
+              >
+                in
+              </span>
               Follow us on LinkedIn
             </a>
           </div>

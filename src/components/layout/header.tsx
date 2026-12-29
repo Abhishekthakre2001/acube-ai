@@ -147,6 +147,12 @@ export default function Header() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
 
+  // CLOSE MENUS ON ROUTE CHANGE
+  useEffect(() => {
+    setOpenMenu(null);
+    setMobileOpen(false);
+  }, [pathname]);
+
   // SCROLL EFFECT
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -222,15 +228,15 @@ export default function Header() {
           className="group flex items-center gap-3"
         >
           <Image
-            src="/acube-mark.png"
+            src="/logo-black.png"
             alt="ACUBE AI"
-            width={38}
-            height={44}
+            width={80}
+            height={50}
             priority
             className="h-11 w-auto drop-shadow-[0_4px_12px_rgba(233,189,58,0.45)] transition-transform duration-300 group-hover:scale-105"
           />
 
-          <span className={`${jost.className} leading-none`}>
+          {/* <span className={`${jost.className} leading-none`}>
             <span className="block text-[21px] font-light tracking-[0.18em]">
               ACUBE <b className="font-bold text-accent">AI</b>
             </span>
@@ -238,7 +244,7 @@ export default function Header() {
             <span className="mt-1.5 block text-[9px] tracking-[0.12em] text-muted">
               Intelligence. Insight. Action.
             </span>
-          </span>
+          </span> */}
         </Link>
 
         {/* DESKTOP NAVIGATION */}

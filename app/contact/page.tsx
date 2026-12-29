@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Sora } from "next/font/google";
 import EnquiryForm from "@/src/components/EnquiryForm";
@@ -16,15 +17,21 @@ const prompts = [
     { title: "The result you want", text: "What should be different once it is solved?" },
 ];
 
-export default async function ContactPage({
+async function ContactFormWithParams({
     searchParams,
 }: {
     searchParams: Promise<{ service?: string }>;
 }) {
-    // /contact?service=Vision%20AI tags the enquiry with that service
     const { service } = await searchParams;
     const selected = typeof service === "string" ? service.slice(0, 80) : "General consultation";
+    return <EnquiryForm service={selected} />;
+}
 
+export default function ContactPage({
+    searchParams,
+}: {
+    searchParams: Promise<{ service?: string }>;
+}) {
     return (
         <>
             <Breadcrumb
@@ -60,7 +67,9 @@ export default async function ContactPage({
                         </ul>
                     </div>
 
-                    <EnquiryForm service={selected} />
+                    <Suspense fallback={<EnquiryForm service="General consultation" />}>
+                        <ContactFormWithParams searchParams={searchParams} />
+                    </Suspense>
                 </div>
             </section>
         </>

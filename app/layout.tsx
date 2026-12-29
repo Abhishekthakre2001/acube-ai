@@ -1,3 +1,4 @@
+// import { Suspense } from "react";
 // import type { Metadata } from "next";
 // import { Geist, Geist_Mono } from "next/font/google";
 // import "./globals.css";
@@ -33,6 +34,7 @@
 /* *********************************************************************************************** */
 /* *********************************************************************************************** */
 
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import "./globals.css";
 
@@ -69,7 +71,9 @@ export default function RootLayout({
         <ThemeProvider>
           <SiteLoader />
           <CookieConsent />
-          <SiteLayout>{children}</SiteLayout>
+          <Suspense fallback={null}>
+            <SiteLayout>{children}</SiteLayout>
+          </Suspense>
         </ThemeProvider>
       </body>
     </html>

@@ -22,57 +22,21 @@ const adoption = [
   "Scalable support after launch",
 ];
 
-const serviceImages: Record<string, string> = {
-  // Analytics
-  "Business Intelligence": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80",
-  "Data Engineering": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80",
-  "Advanced Analytics": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80",
-  "Predictive Analytics": "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1000&q=80",
-  "Cloud Data Platforms": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80",
-
-  // Artificial Intelligence
-  "Generative AI": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80",
-  "Agentic AI": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1000&q=80",
-  "AI Assistants": "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?auto=format&fit=crop&w=1000&q=80",
-  "Enterprise RAG": "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1000&q=80",
-  "Computer Vision": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1000&q=80",
-
-  // Automation
-  "Process Automation": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80",
-  "Intelligent Automation": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1000&q=80",
-  "Workflow Automation": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1000&q=80",
-  "Power Platform": "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1000&q=80",
-  "Enterprise Integration": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1000&q=80",
-
-  // Product Engineering
-  "Web Applications": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80",
-  "Mobile Applications": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1000&q=80",
-  "Enterprise Applications": "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1000&q=80",
-  "AI Products": "https://images.unsplash.com/photo-1676299081847-824916de030a?auto=format&fit=crop&w=1000&q=80",
-  "Application Modernization": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1000&q=80",
-
-  // Cloud & Security
-  "Cloud Modernization": "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1000&q=80",
-  "Cloud Infrastructure": "https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=1000&q=80",
-  "Cybersecurity & VAPT": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=80",
-  "Data Privacy & DPDP": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=80",
-  "Cloud Security & Compliance": "https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=1000&q=80",
-};
 
 export default function ServiceView({ slug }: { slug: string }) {
   const service = services.find((s) => s.slug === slug) || services[0];
   const { name, category, summary } = service;
   const Icon = serviceGroups.find((g) => g.label === category)!.icon;
-  const imageSrc =
-    serviceImages[name] ||
-    "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80";
+  const imageSrc = `/images/services/${name
+    .toLowerCase()
+    .replace(/\s+/g, "-")}.avif`;
   const inSentence =
     name === "Power Platform"
       ? name
       : name
-          .split(" ")
-          .map((w) => (/[A-Z]{2}/.test(w) ? w : w.toLowerCase()))
-          .join(" ");
+        .split(" ")
+        .map((w) => (/[A-Z]{2}/.test(w) ? w : w.toLowerCase()))
+        .join(" ");
 
   const blocks = [
     {
