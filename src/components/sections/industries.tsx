@@ -23,21 +23,23 @@ const industries = [
     text: "Secure citizen platforms and accountable public administration.",
     photo: 'https://t3.ftcdn.net/jpg/19/84/77/60/360_F_1984776084_RLO4C8nZd9dGDgnKP8P0hE6oNDqLdEGd.jpg'
   },
-{
-  name: "Mining",
-  href: "/industry-mining",
-  icon: Pickaxe,
-  text: "Smart mining operations, resource optimization, and safer, more sustainable extraction.",
-  photo: "https://images.unsplash.com/photo-1516937941344-00b4e0337589"
-},
+  {
+    name: "Mining",
+    href: "/industry-mining",
+    icon: Pickaxe,
+    text: "Smart mining operations, resource optimization, and safer, more sustainable extraction.",
+    photo: "https://images.unsplash.com/photo-1516937941344-00b4e0337589"
+  },
   {
     name: "Education", href: "/industry-education", icon: GraduationCap,
     text: "Digital learning operations and institutional analytics.",
     photo: 'https://images.pexels.com/photos/8423020/pexels-photo-8423020.jpeg?cs=srgb&dl=pexels-pavel-danilyuk-8423020.jpg&fm=jpg'
   },
-   { name: "Fintech", href: "/industry-finance", icon: WalletCards,
+  {
+    name: "Fintech", href: "/industry-finance", icon: WalletCards,
     text: "Secure digital experiences, analytics and automation.",
-    photo: 'https://asset.peoplematters.in/images/a9af7e42-1263-42e6-9688-37eaa6a058bf.jpg' },
+    photo: 'https://asset.peoplematters.in/images/a9af7e42-1263-42e6-9688-37eaa6a058bf.jpg'
+  },
   {
     name: "Retail", href: "/industry-retail", icon: ShoppingBag,
     text: "Customer, inventory and store performance intelligence.",
@@ -73,7 +75,7 @@ export default function Industries() {
               Industry-Focused <b className="gradient-text block font-bold">Data and AI Solutions</b>
             </h2>
           </div>
-          <Link href="/#contact" className="btn-gold inline-flex shrink-0 items-center gap-2 rounded-full px-6 py-3.5 text-sm transition hover:-translate-y-0.5">
+          <Link href="/contact" className="btn-gold inline-flex shrink-0 items-center gap-2 rounded-full px-6 py-3.5 text-sm transition hover:-translate-y-0.5">
             Explore Industry Solutions <ArrowUpRight size={17} aria-hidden />
           </Link>
         </header>
@@ -84,9 +86,7 @@ export default function Industries() {
             const open = active === i;
             return (
               <li key={name} className={`min-w-0 transition-[flex-grow] duration-700 ease-out ${open ? "flex-[5]" : "flex-1"}`}>
-                <Link
-                  href={href}
-                  aria-label={name}
+                <div
                   onMouseEnter={() => setActive(i)}
                   onFocus={() => setActive(i)}
                   className="group relative block h-full overflow-hidden rounded-[28px] bg-navy text-white shadow-xl outline-offset-4 focus-visible:outline-gold"
@@ -112,11 +112,11 @@ export default function Industries() {
                     <span aria-hidden className="block h-0.5 w-12 bg-gold" />
                     <span className={`${jost.className} mt-4 block text-4xl font-bold`}>{name}</span>
                     <span className="mt-3 block text-base leading-relaxed text-white/85">{text}</span>
-                    <span className="btn-gold mt-6 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm">
+                    {/* <span className="btn-gold mt-6 inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm">
                       Explore <ArrowUpRight size={16} aria-hidden />
-                    </span>
+                    </span> */}
                   </span>
-                </Link>
+                </div>
               </li>
             );
           })}

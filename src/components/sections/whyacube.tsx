@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { ArrowUpRight, BrainCircuit, ChartNoAxesCombined, Server, ShieldCheck, Cpu, Blocks } from "lucide-react";
 
 const reasons = [
@@ -55,14 +56,17 @@ export default function WhyAcube() {
               </div>
               <h3 className="relative mt-6 text-xl font-bold">{title}</h3>
               <p className="relative mt-3 flex-1 text-sm leading-7 text-muted">{text}</p>
-              <a
-                href="https://acubeai.com/#contact"
-                className="relative mt-6 inline-flex items-center gap-2 self-start text-sm font-bold text-accent"
+              <Link
+                href="/contact"
+                className="group relative mt-6 inline-flex items-center gap-2 self-start text-sm font-bold text-accent"
               >
                 Discuss capability
                 <span className="sr-only">: {title}</span>
-                <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
+                <ArrowUpRight
+                  size={16}
+                  className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </Link>
             </motion.article>
           ))}
         </div>

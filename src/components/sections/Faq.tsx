@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { Plus, ArrowUpRight, MessagesSquare } from "lucide-react";
+import Link from "next/link";
 
 const faqs = [
   { q: "What type of AI solutions does Acube AI develop?", a: "Enterprise GPT, RAG applications, AI assistants, multi-agent systems, computer vision, predictive analytics and intelligent document solutions designed around business workflows." },
@@ -30,9 +31,10 @@ export default function Faq() {
           <span className="btn-gold mt-8 hidden h-24 w-[84px] items-center justify-center [clip-path:polygon(50%_0,100%_25%,100%_75%,50%_100%,0_75%,0_25%)] lg:flex">
             <MessagesSquare size={36} />
           </span>
-          <a href="https://acubeai.com/#contact" className="btn-gold mt-8 inline-flex items-center gap-2 rounded-full px-6 py-4 shadow-lg shadow-gold/30 transition hover:-translate-y-1">
+          <Link
+            href="/contact" className="btn-gold mt-8 inline-flex items-center gap-2 rounded-full px-6 py-4 shadow-lg shadow-gold/30 transition hover:-translate-y-1">
             Ask our specialists <ArrowUpRight size={18} />
-          </a>
+          </Link>
         </div>
 
         <div className="space-y-3">

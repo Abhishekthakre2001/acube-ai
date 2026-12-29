@@ -21,23 +21,23 @@ const columns: { title: string; links: Item[] }[] = [
     title: "Services",
     links: [
       ["Analytics", "/solution-analytics"], ["Artificial Intelligence", "/solution-ai"],
-      ["Automation", "/solution-automation"], ["Product Engineering", "/solution-product-engineering"],
-      ["Cloud & Security", "/services/cloud-security/cloud-modernization/"],
+      ["Automation", "/services#automation"], ["Product Engineering", "/services#product-engineering"],
+      ["Cloud & Security", "/services#cloud-security"],
     ],
   },
   {
     title: "Industries",
     links: [
-      ["Manufacturing", "/industry-manufacturing"], ["Government", "/industry-government"],
-      ["Healthcare", "/industry-healthcare"], ["Retail", "/industry-retail"],
-      ["Education", "/industry-education"], ["Fintech", "/industry-finance"],
+      ["Manufacturing", "/industries/manufacturing"], ["Government", "/industries/government"],
+      ["Healthcare", "/industries/healthcare"], ["Retail", "/industries/retail"],
+      ["Education", "/industries/education"], ["Fintech", "/industries/fintech"],
     ],
   },
   {
     title: "Insights",
     links: [
-      ["Products", "/products"], ["Blogs", "/insights"], ["Case Study", "/case-studies"],
-      ["Events", "/events"], ["Company Profile", "/contact"],
+      ["Products", "/products"], ["Blogs", "/insights/blog"], ["Case Study", "/insights/case-studies"],
+      // ["Events", "/events"], ["Company Profile", "/contact"],
     ],
   },
 ];

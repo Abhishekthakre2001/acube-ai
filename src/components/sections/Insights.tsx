@@ -46,7 +46,7 @@ export default function Insights() {
                 <motion.li layout key={slug}
                   initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.9 }}
                   className={wide ? "lg:col-span-3" : "lg:col-span-2"}>
-                  <a href={`https://acubeai.com/${slug}`}
+                  <div
                     className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-surface p-6 transition hover:-translate-y-2 hover:border-gold hover:shadow-2xl hover:shadow-gold/15 sm:p-8">
                     <div aria-hidden className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-gold to-gold-light transition-transform duration-500 group-hover:scale-x-100" />
                     <span aria-hidden className="gradient-text text-6xl font-black opacity-40 transition-opacity group-hover:opacity-100">
@@ -57,14 +57,14 @@ export default function Insights() {
                     <p className="mt-3 flex-1 text-sm leading-7 text-muted">{text}</p>
                     <div className="mt-6 flex items-center justify-between border-t border-border pt-5">
                       <span className="flex items-center gap-2 text-xs text-muted"><Clock size={14} /> {minutes} min</span>
-                      <span className="flex items-center gap-3 text-sm font-bold">
+                      {/* <span className="flex items-center gap-3 text-sm font-bold">
                         Read More
                         <span className="btn-gold flex h-10 w-10 items-center justify-center rounded-full transition-transform group-hover:rotate-45">
                           <ArrowUpRight size={18} />
                         </span>
-                      </span>
+                      </span> */}
                     </div>
-                  </a>
+                  </div>
                 </motion.li>
               );
             })}

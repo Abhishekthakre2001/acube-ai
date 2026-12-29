@@ -227,8 +227,8 @@ export default function HeroHex() {
           <motion.div {...rise(0.35)}><PromptBar still={still} /></motion.div>
 
           <motion.div {...rise(0.5)} className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/solutions" className="btn-gold group flex items-center justify-center gap-3 rounded-full px-8 py-4 shadow-lg shadow-gold/30 transition hover:-translate-y-1">
-              Explore Solutions <ArrowRight size={18} className="transition group-hover:translate-x-1" />
+            <Link href="/products" className="btn-gold group flex items-center justify-center gap-3 rounded-full px-8 py-4 shadow-lg shadow-gold/30 transition hover:-translate-y-1">
+              Explore Products <ArrowRight size={18} className="transition group-hover:translate-x-1" />
             </Link>
             <Link href="/contact" className="flex items-center justify-center gap-2 rounded-full border border-border bg-surface/70 px-8 py-4 font-semibold backdrop-blur transition hover:border-gold">
               Schedule Consultation <ArrowUpRight size={17} />
