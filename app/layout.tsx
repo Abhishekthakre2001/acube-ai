@@ -49,14 +49,42 @@ export const metadata: Metadata = {
     template: "%s | Acube AI",
   },
   description:
-    "Acube AI delivers enterprise artificial intelligence, analytics, automation and software engineering solutions.",
+    "Acube AI delivers enterprise artificial intelligence, analytics, automation, cloud security, and software engineering solutions.",
+  keywords: [
+    "Acube AI",
+    "Enterprise AI",
+    "Generative AI",
+    "Data Analytics",
+    "Business Intelligence",
+    "Automation",
+    "Cloud & Security",
+    "Product Engineering",
+    "Talent Augmentation",
+    "Nagpur",
+    "Mumbai",
+  ],
+  authors: [{ name: "Acube AI (Web Beta Pvt Ltd)" }],
+  creator: "Acube AI",
+  publisher: "Web Beta Pvt Ltd",
+  robots: {
+    index: true,
+    follow: true,
+  },
   metadataBase: new URL("https://www.acubeai.com"),
   openGraph: {
     title: "Acube AI | Intelligence. Insight. Action.",
     description:
-      "Transform your business with AI, analytics and automation.",
+      "Transform your business with AI, analytics, automation, and enterprise engineering.",
     type: "website",
+    locale: "en_IN",
+    siteName: "Acube AI",
     url: "https://www.acubeai.com",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Acube AI | Intelligence. Insight. Action.",
+    description:
+      "Transform your business with AI, analytics, automation, and enterprise engineering.",
   },
 };
 
