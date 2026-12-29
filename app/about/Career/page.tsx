@@ -1,14 +1,16 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import {
     ArrowUpRight, Briefcase, Check, ChevronDown, Clock, Globe, GraduationCap, HeartHandshake,
-    Lightbulb, MapPin, Rocket, Search, Sparkles, Users, Handshake,
+    Lightbulb, MapPin, Rocket, Search, Sparkles, Users, Handshake, X,
 } from "lucide-react";
 import Breadcrumb from "../../../src/components/ui/Breadcrumb"; // adjust if Breadcrumb lives elsewhere
-import { HR_EMAIL, jobs, life, reasons } from "./careers-data"; // your data, see steps below
+import { HR_EMAIL, jobs as fallbackJobs, life, reasons, type Job } from "./careers-data";
+import { jobsService } from "@/src/services/jobs.service";
+import type { JobRecord } from "@/src/types/jobs";
 
 type Filter = "Open" | "Closed" | "All";
 
@@ -26,10 +28,85 @@ const reveal = {
     transition: { duration: 0.6 },
 };
 
+type DynamicJob = Job & { id?: number };
+
+const splitList = (value?: string): string[] =>
+    value ? value.split("|").map((s) => s.trim()).filter(Boolean) : [];
+
+function mapRecordToJob(r: JobRecord): DynamicJob {
+    const sections = [
+        { heading: "Key responsibilities", items: splitList(r.responsibilities) },
+        { heading: "Required skills", items: splitList(r.required_skills) },
+        { heading: "Good to have", items: splitList(r.good_to_have) },
+        { heading: "What you will learn", items: splitList(r.what_you_learn) },
+    ].filter((s) => s.items.length > 0);
+
+    return {
+        id: r.id,
+        team: r.team,
+        title: r.title,
+        exp: r.exp,
+        type: r.type,
+        place: r.place,
+        tags: splitList(r.tags),
+        overview: r.overview,
+        closed: !Boolean(r.is_active),
+        sections,
+    };
+}
+
 export default function Careers() {
+    const [jobs, setJobs] = useState<DynamicJob[]>(fallbackJobs);
     const [filter, setFilter] = useState<Filter>("Open");
     const [query, setQuery] = useState("");
-    const [openId, setOpenId] = useState<string | null>(jobs.find((j) => !j.closed)?.title ?? null);
+    const [openId, setOpenId] = useState<string | null>(fallbackJobs.find((j) => !j.closed)?.title ?? null);
+    const [applyingJob, setApplyingJob] = useState<DynamicJob | null>(null);
+    const [applyLoading, setApplyLoading] = useState(false);
+    const [applyMessage, setApplyMessage] = useState("");
+
+    useEffect(() => {
+        let active = true;
+        jobsService
+            .listJobs()
+            .then((records) => {
+                if (!active || !records.length) return;
+                const mapped = records.map(mapRecordToJob);
+                setJobs(mapped);
+                setOpenId(mapped.find((j) => !j.closed)?.title ?? null);
+            })
+            .catch(() => {
+                // Keep fallbackJobs if API is unavailable
+            });
+        return () => {
+            active = false;
+        };
+    }, []);
+
+    async function handleApplySubmit(e: FormEvent<HTMLFormElement>) {
+        e.preventDefault();
+        if (!applyingJob?.id || applyLoading) return;
+
+        setApplyLoading(true);
+        setApplyMessage("");
+        const fd = new FormData(e.currentTarget);
+
+        try {
+            await jobsService.applyToJob(applyingJob.id, {
+                applicant_name: String(fd.get("applicant_name") || "").trim(),
+                applicant_email: String(fd.get("applicant_email") || "").trim(),
+                applicant_phone: String(fd.get("applicant_phone") || "").trim(),
+                experience: String(fd.get("experience") || "").trim(),
+                resume_url: String(fd.get("resume_url") || "").trim(),
+                cover_note: String(fd.get("cover_note") || "").trim(),
+            });
+            setApplyMessage("Application submitted successfully! Our team will review it soon.");
+            e.currentTarget.reset();
+        } catch (err) {
+            setApplyMessage(err instanceof Error ? err.message : "Failed to submit application.");
+        } finally {
+            setApplyLoading(false);
+        }
+    }
 
     const counts = {
         Open: jobs.filter((j) => !j.closed).length,
@@ -44,7 +121,30 @@ export default function Careers() {
             if (filter === "Closed" && !j.closed) return false;
             return !q || [j.title, j.team, j.place, ...j.tags].some((t) => t.toLowerCase().includes(q));
         });
-    }, [filter, query]);
+    }, [filter, query, jobs]);
+
+    const careerImages = [
+        {
+            src: "/images/careers/carrier2.png",
+            alt: "Team collaboration at ACUBE AI",
+            title: "Collaborate",
+        },
+        {
+            src: "/images/careers/carrier3.png",
+            alt: "AI learning and workshop",
+            title: "Learn together",
+        },
+        {
+            src: "/images/careers/carrier4.png",
+            alt: "ACUBE AI team event",
+            title: "Celebrate success",
+        },
+        {
+            src: "/images/careers/carrier5.png",
+            alt: "ACUBE AI team at work",
+            title: "Build together",
+        },
+    ];
 
     return (
         <>
@@ -133,7 +233,7 @@ export default function Careers() {
 
                         <div className="relative overflow-hidden rounded-3xl border border-gold/20 bg-surface p-2 shadow-2xl shadow-black/10">
                             <Image
-                                src="/images/carrer1.png"
+                                src="/images/careers/carrer1.png"
                                 alt="Life and workplace at ACUBE AI"
                                 width={900}
                                 height={750}
@@ -159,7 +259,38 @@ export default function Careers() {
                         </div>
                     </div>
                 </div>
+
+                {/* Team Image Gallery */}
+                <motion.div
+                    {...reveal}
+                    className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4"
+                >
+                    {careerImages.map((item, i) => (
+                        <motion.div
+                            key={item.src}
+                            whileHover={{ y: -6 }}
+                            transition={{ duration: 0.3 }}
+                            className="group relative h-[190px] overflow-hidden rounded-2xl border border-border shadow-lg sm:h-[240px]"
+                        >
+                            <Image
+                                src={item.src}
+                                alt={item.alt}
+                                fill
+                                sizes="(max-width: 640px) 50vw, 25vw"
+                                className="object-cover transition-transform duration-700 group-hover:scale-110"
+                            />
+
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+
+                            <div className="absolute bottom-0 left-0 p-4">
+                                <p className="font-bold text-white">{item.title}</p>
+                            </div>
+                        </motion.div>
+                    ))}
+                </motion.div>
             </header>
+
+
 
             {/* Why Acube AI */}
             <section className="section-padding" aria-labelledby="why-career">
@@ -315,6 +446,17 @@ export default function Careers() {
                                                     <div className="mt-8">
                                                         {job.closed ? (
                                                             <p className="font-bold text-red-500">This opening is closed now. Thank you for your interest.</p>
+                                                        ) : job.id ? (
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => {
+                                                                    setApplyingJob(job);
+                                                                    setApplyMessage("");
+                                                                }}
+                                                                className="btn-gold inline-flex items-center gap-2 rounded-full px-7 py-4 shadow-lg shadow-gold/30 transition hover:-translate-y-1"
+                                                            >
+                                                                Apply for this role <ArrowUpRight size={18} aria-hidden />
+                                                            </button>
                                                         ) : (
                                                             <a href={`mailto:${HR_EMAIL}?subject=${encodeURIComponent(`Application: ${job.title}`)}`}
                                                                 className="btn-gold inline-flex items-center gap-2 rounded-full px-7 py-4 shadow-lg shadow-gold/30 transition hover:-translate-y-1">
@@ -336,6 +478,90 @@ export default function Careers() {
                     )}
                 </div>
             </section>
+
+            {/* Job Application Modal */}
+            {applyingJob && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+                    <div className="relative w-full max-w-lg rounded-3xl border border-border bg-surface p-6 shadow-2xl sm:p-8">
+                        <button
+                            type="button"
+                            onClick={() => setApplyingJob(null)}
+                            aria-label="Close application form"
+                            className="absolute right-5 top-5 rounded-full p-2 text-muted hover:bg-surface-secondary"
+                        >
+                            <X size={20} />
+                        </button>
+
+                        <h3 className="text-xl font-bold">Apply for {applyingJob.title}</h3>
+                        <p className="mt-1 text-xs text-muted">
+                            {applyingJob.team} · {applyingJob.type} · {applyingJob.place}
+                        </p>
+
+                        <form onSubmit={handleApplySubmit} className="mt-5 space-y-4">
+                            <input
+                                name="applicant_name"
+                                required
+                                placeholder="Full Name *"
+                                className="w-full rounded-xl border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-gold"
+                            />
+                            <div className="grid gap-4 sm:grid-cols-2">
+                                <input
+                                    name="applicant_email"
+                                    type="email"
+                                    required
+                                    placeholder="Email Address *"
+                                    className="w-full rounded-xl border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-gold"
+                                />
+                                <input
+                                    name="applicant_phone"
+                                    required
+                                    placeholder="Phone Number *"
+                                    className="w-full rounded-xl border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-gold"
+                                />
+                            </div>
+                            <div className="grid gap-4 sm:grid-cols-2">
+                                <input
+                                    name="experience"
+                                    placeholder="Total Experience (e.g. 2 Years)"
+                                    className="w-full rounded-xl border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-gold"
+                                />
+                                <input
+                                    name="resume_url"
+                                    placeholder="Resume / Portfolio URL"
+                                    className="w-full rounded-xl border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-gold"
+                                />
+                            </div>
+                            <textarea
+                                name="cover_note"
+                                rows={3}
+                                placeholder="Why are you a good fit for this role?"
+                                className="w-full rounded-xl border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-gold"
+                            />
+
+                            {applyMessage && (
+                                <p className="text-sm font-medium text-accent">{applyMessage}</p>
+                            )}
+
+                            <div className="flex justify-end gap-3 pt-2">
+                                <button
+                                    type="button"
+                                    onClick={() => setApplyingJob(null)}
+                                    className="rounded-full border border-border px-5 py-2.5 text-sm font-semibold"
+                                >
+                                    Cancel
+                                </button>
+                                <button
+                                    type="submit"
+                                    disabled={applyLoading}
+                                    className="btn-gold rounded-full px-6 py-2.5 text-sm font-semibold disabled:opacity-60"
+                                >
+                                    {applyLoading ? "Submitting..." : "Submit Application"}
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            )}
         </>
     );
 }

@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, BrainCircuit, ChartNoAxesCombined, Workflow, Target, Eye, Building2 } from "lucide-react";
 import Breadcrumb from "../../../src/components/ui/Breadcrumb";
+import Image from "next/image";
 
 const HEX = "[clip-path:polygon(50%_0,100%_25%,100%_75%,50%_100%,0_75%,0_25%)]";
 const eyebrow = "flex items-center gap-3 text-sm font-bold uppercase text-accent";
@@ -16,11 +17,19 @@ const trio = [
 
 const leaders = [
     {
-        initials: "AP", role: "Sales and Marketing Head", name: "Abhishek Pophali", url: "https://www.linkedin.com/in/abhishek-p-b91395ba/",
+        initials: "AP",
+        image: "/images/founders/Abhishek.png",
+        role: "Sales and Marketing Head",
+        name: "Abhishek Pophali",
+        url: "https://www.linkedin.com/in/abhishek-p-b91395ba/",
         text: "Abhishek Pophali brings 12+ years of experience in sales, marketing, business development, and client engagement. At Acube AI, he drives business growth, strategic partnerships, enterprise relationships, and market expansion, helping connect business challenges with impactful Data & AI solutions."
     },
     {
-        initials: "AK", role: "Technology and Operations Head", name: "Akash Kirtane", url: "https://www.linkedin.com/in/akashkirtane/",
+        initials: "AK",
+        image: "/images/founders/Akash.png",
+        role: "Technology and Operations Head",
+        name: "Akash Kirtane",
+        url: "https://www.linkedin.com/in/akashkirtane/",
         text: "Akash Kirtane brings 12+ years of experience in technology, digital transformation, and business operations. At Acube AI, he leads technology strategy, solution architecture, and project delivery, with a focus on Artificial Intelligence, Data Analytics, Automation, and enterprise technology solutions."
     },
 ];
@@ -114,22 +123,49 @@ export default function About() {
                         <h2 id="leadership" className={h2}>Founders <span className="gradient-text">Profile</span></h2>
                         <p className="mt-6 max-w-2xl leading-8 text-muted">Experienced business and technology leaders connecting enterprise priorities with practical Data & AI transformation.</p>
                     </motion.div>
-                    <div className="mt-12 grid gap-6 lg:grid-cols-2">
-                        {leaders.map(({ initials, role, name, text, url }, i) => (
-                            <motion.article key={name} {...reveal} transition={{ duration: 0.6, delay: i * 0.12 }}
-                                className="flex flex-col rounded-3xl border border-border border-t-[3px] border-t-gold bg-surface p-7 sm:p-9">
-                                <div className="flex items-center gap-5">
-                                    <span aria-hidden className={`btn-gold flex h-24 w-[84px] shrink-0 items-center justify-center text-2xl ${HEX}`}>{initials}</span>
-                                    <div>
-                                        <p className="text-sm font-bold text-accent">{role}</p>
-                                        <h3 className="mt-1 text-2xl font-bold">{name}</h3>
+                    <div className="mt-12 grid gap-8 lg:grid-cols-2">
+                        {leaders.map(({ initials, image, role, name, text, url }, i) => (
+                            <motion.article
+                                key={name}
+                                {...reveal}
+                                transition={{ duration: 0.6, delay: i * 0.12 }}
+                                className="group overflow-hidden rounded-3xl border border-border border-t-[3px] border-t-gold bg-surface transition hover:-translate-y-1 hover:shadow-2xl hover:shadow-gold/15"
+                            >
+                                {/* Founder Image */}
+                                <div className="relative h-72 overflow-hidden bg-surface-secondary sm:h-80">
+                                    <Image
+                                        src={image}
+                                        alt={name}
+                                        fill
+                                        sizes="(max-width: 1024px) 100vw, 50vw"
+                                        className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                                    />
+
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+
+                                    <div className="absolute bottom-6 left-7 right-7">
+                                        <p className="text-sm font-bold text-gold">{role}</p>
+                                        <h3 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
+                                            {name}
+                                        </h3>
                                     </div>
                                 </div>
-                                <p className="mt-6 flex-1 leading-8 text-muted">{text}</p>
-                                <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`View LinkedIn profile of ${name}`}
-                                    className="mt-7 inline-flex items-center gap-2 self-start rounded-full border border-border px-5 py-3 text-sm font-bold transition hover:border-gold hover:text-accent">
-                                    {/* <Linkedin size={17} aria-hidden /> View LinkedIn profile <ArrowUpRight size={15} aria-hidden /> */}
-                                </a>
+
+                                {/* Founder Details */}
+                                <div className="p-7 sm:p-9">
+                                    <p className="leading-8 text-muted">{text}</p>
+
+                                    <a
+                                        href={url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={`View LinkedIn profile of ${name}`}
+                                        className="mt-7 inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-bold transition hover:border-gold hover:text-accent"
+                                    >
+                                        View LinkedIn Profile
+                                        <ArrowUpRight size={16} aria-hidden />
+                                    </a>
+                                </div>
                             </motion.article>
                         ))}
                     </div>
@@ -198,7 +234,7 @@ export default function About() {
 
                     <ol className="relative mx-auto mt-14 max-w-4xl">
                         <div aria-hidden className="absolute bottom-0 left-[19px] top-0 w-[2px] bg-gradient-to-b from-gold via-gold/40 to-transparent sm:left-[155px]" />
-                        {journey.map(({ date, text, link }, i) => (
+                        {[...journey].reverse().map(({ date, text, link }, i) => (
                             <motion.li key={`${date}-${i}`} {...reveal} className="relative grid grid-cols-[40px_1fr] gap-x-4 pb-8 sm:grid-cols-[120px_40px_1fr]">
                                 <span className="col-span-2 pb-2 pl-14 text-sm font-bold text-accent sm:col-span-1 sm:pb-0 sm:pl-0 sm:pt-5 sm:text-right">{date}</span>
                                 <span aria-hidden className={`z-10 col-start-1 row-start-2 flex h-[22px] w-5 items-center justify-center self-start justify-self-center bg-gold sm:col-start-2 sm:row-start-1 sm:mt-[22px] ${HEX}`} />

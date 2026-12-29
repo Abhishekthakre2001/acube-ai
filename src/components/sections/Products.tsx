@@ -10,33 +10,89 @@ const filters = ["All", "Artificial Intelligence", "Analytics", "Automation", "C
 
 // group controls the filter; label is shown on the card
 const products = [
-  { name: "Acube KnowledgeAssist", group: "Artificial Intelligence", icon: BookOpen, tags: ["LLM", "RAG", "Enterprise AI"],
+  {
+    name: "Acube KnowledgeAssist",
+    group: "Artificial Intelligence",
+    icon: BookOpen,
+    tags: ["LLM", "RAG", "Enterprise AI"],
     intro: "A multilingual enterprise knowledge assistant grounded in approved organizational content.",
-    more: "It helps employees find, understand and apply policies, manuals and business information faster." },
-  { name: "Enterprise GPT", group: "Artificial Intelligence", label: "Generative AI", icon: Sparkles, tags: ["Private AI", "Search", "Governance"],
+    more: "It helps employees find, understand and apply policies, manuals and business information faster.",
+    image: "/images/products/acubeknowledge.webp",
+  },
+  {
+    name: "Enterprise GPT",
+    group: "Artificial Intelligence",
+    label: "Generative AI",
+    icon: Sparkles,
+    tags: ["Private AI", "Search", "Governance"],
     intro: "A secure generative-AI workspace grounded in private business documents, systems and workflows.",
-    more: "It enables governed research, drafting and decision support within enterprise controls." },
-  { name: "Digital Command Centre", group: "Analytics", icon: Gauge, tags: ["Power BI", "Real-time", "KPI"],
+    more: "It enables governed research, drafting and decision support within enterprise controls.",
+    image: "/images/products/enterprisegpt.png",
+  },
+  {
+    name: "Digital Command Centre",
+    group: "Analytics",
+    icon: Gauge,
+    tags: ["Power BI", "Real-time", "KPI"],
     intro: "A unified operational picture combining critical KPIs, alerts and decisions across functions or locations.",
-    more: "Role-specific views help leaders focus on exceptions and action." },
-  { name: "AI Visitor Management", group: "Automation", icon: IdCard, tags: ["Automation", "Access", "AI"],
+    more: "Role-specific views help leaders focus on exceptions and action.",
+    image: "/images/products/digitalcommandcenter.png",
+  },
+  {
+    name: "AI Visitor Management",
+    group: "Automation",
+    icon: IdCard,
+    tags: ["Automation", "Access", "AI"],
     intro: "A policy-aware visitor platform for registration, approvals, identity verification and controlled access.",
-    more: "It simplifies arrival while preserving security and auditability." },
-  { name: "AI Surveillance Platform", group: "Computer Vision", icon: Cctv, tags: ["Vision AI", "Alerts", "CCTV"],
+    more: "It simplifies arrival while preserving security and auditability.",
+    image: "/images/products/ai-visitormanagement.png",
+  },
+  {
+    name: "AI Surveillance Platform",
+    group: "Computer Vision",
+    icon: Cctv,
+    tags: ["Vision AI", "Alerts", "CCTV"],
     intro: "Real-time computer-vision intelligence for safety, security and operational events across existing cameras.",
-    more: "Configurable alerts help teams respond to exceptions sooner." },
-  { name: "Vehicle Intelligence Platform", group: "Computer Vision", icon: Car, tags: ["ANPR", "Tracking", "Integration"],
+    more: "Configurable alerts help teams respond to exceptions sooner.",
+    image: "/images/products/AI-Surveillance-Platform.png",
+  },
+  {
+    name: "Vehicle Intelligence Platform",
+    group: "Computer Vision",
+    icon: Car,
+    tags: ["ANPR", "Tracking", "Integration"],
     intro: "ANPR, movement analytics and gate automation for secure, efficient vehicle operations.",
-    more: "It connects vehicle events with access rules and operational systems." },
-  { name: "Acube CitizenFlow", group: "Enterprise Platforms", label: "Citizen Platform", icon: Landmark, tags: ["Web", "Analytics", "Workflow"],
+    more: "It connects vehicle events with access rules and operational systems.",
+    image: "/images/products/vehicle-intteligence.png",
+  },
+  {
+    name: "Acube CitizenFlow",
+    group: "Enterprise Platforms",
+    label: "Citizen Platform",
+    icon: Landmark,
+    tags: ["Web", "Analytics", "Workflow"],
     intro: "A unified citizen engagement and service-delivery platform for programs, requests and field workflows.",
-    more: "It improves accessibility, transparency and response tracking across departments." },
-  { name: "Asset QR Management", group: "Enterprise Platforms", icon: QrCode, tags: ["QR", "Mobile", "Assets"],
+    more: "It improves accessibility, transparency and response tracking across departments.",
+    image: "/images/products/citizen.webp",
+  },
+  {
+    name: "Asset QR Management",
+    group: "Enterprise Platforms",
+    icon: QrCode,
+    tags: ["QR", "Mobile", "Assets"],
     intro: "A QR-led platform for identifying, inspecting and tracking distributed assets throughout their lifecycle.",
-    more: "Mobile workflows keep ownership, condition and service history visible." },
-  { name: "Training Management System", group: "Enterprise Platforms", icon: GraduationCap, tags: ["Learning", "Reports", "Workflow"],
+    more: "Mobile workflows keep ownership, condition and service history visible.",
+    image: "/images/products/qr-assets-management.png",
+  },
+  {
+    name: "Training Management System",
+    group: "Enterprise Platforms",
+    icon: GraduationCap,
+    tags: ["Learning", "Reports", "Workflow"],
     intro: "A structured platform for learning delivery, competency tracking and compliance-ready reporting.",
-    more: "It connects training plans, attendance, assessments and certifications." },
+    more: "It connects training plans, attendance, assessments and certifications.",
+    image: "/images/products/lms.png",
+  },
 ];
 
 export default function Products() {
@@ -68,17 +124,28 @@ export default function Products() {
 
         <motion.div layout className="mt-10 grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
-            {visible.map(({ name, group, label, icon: Icon, tags, intro, more }) => (
+            {visible.map(({ name, group, label, icon: Icon, tags, intro, more, image }) => (
               <motion.article layout key={name}
                 initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }}
                 className="group overflow-hidden rounded-3xl border border-border bg-surface transition-[border-color,box-shadow] hover:border-gold hover:shadow-2xl hover:shadow-gold/15">
                 {/* Dark banner with network lines */}
-                <div className="relative flex h-36 items-center justify-center overflow-hidden bg-[#0f0e0b]">
-                  <svg aria-hidden viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full opacity-30 transition-transform duration-700 group-hover:scale-125">
-                    <path d="M0 30L50 70L95 20L150 60L205 15L250 75L300 35M0 100L50 70L110 105L150 60L195 100L250 75L300 110M95 20L205 15M110 105L195 100" fill="none" stroke="#e9bd3a" />
-                  </svg>
-                  <span className={`btn-gold relative flex h-20 w-[70px] items-center justify-center transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-110 ${hexagon}`}>
-                    <Icon size={30} />
+                {/* Product Image Banner */}
+                <div className="relative h-44 overflow-hidden bg-surface-secondary sm:h-48">
+                  <img
+                    src={image}
+                    alt={`${name} product preview`}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+
+                  {/* Image Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+
+                  {/* Product Icon */}
+                  <span
+                    className={`absolute bottom-4 left-5 flex h-14 w-12 items-center justify-center btn-gold shadow-lg ${hexagon}`}
+                  >
+                    <Icon size={24} aria-hidden="true" />
                   </span>
                 </div>
 

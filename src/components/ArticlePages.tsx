@@ -1,104 +1,164 @@
+
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import DOMPurify from "dompurify";
 import { Check } from "lucide-react";
 
-export type Block = { type: string; text?: string; items?: string[] };
+type Heading = {
+  id: string;
+  title: string;
+};
 
-// Each heading starts a new numbered section; text before the first one is the introduction
-function toSections(blocks: Block[]) {
-    const sections = [{ title: "Introduction", blocks: [] as Block[] }];
-    blocks.forEach((b) => {
-        if (b.type === "heading") sections.push({ title: b.text!, blocks: [] });
-        else sections[sections.length - 1].blocks.push(b);
-    });
-    return sections;
-}
+export default function ArticlePages({
+  title,
+  content,
+}: {
+  title: string;
+  content: string;
+}) {
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [headings, setHeadings] = useState<Heading[]>([]);
+  const [active, setActive] = useState(0);
 
-const WORDS_PER_PAGE = 260;
-type Section = ReturnType<typeof toSections>[number] & { index: number };
+  const safeContent = DOMPurify.sanitize(content);
 
-// A section is never split, so no page ends on a heading
-function toPages(sections: ReturnType<typeof toSections>) {
-    const pages: Section[][] = [[]];
-    let used = 0;
-    sections.forEach((s, index) => {
-        const size = s.blocks.map((b) => [b.text, ...(b.items ?? [])].join(" ")).join(" ").split(/\s+/).length;
-        if (used && used + size > WORDS_PER_PAGE) { pages.push([]); used = 0; }
-        pages[pages.length - 1].push({ ...s, index });
-        used += size;
-    });
-    return pages;
-}
+  // Automatically generate table of contents from API HTML headings
+  useEffect(() => {
+    const container = contentRef.current;
+    if (!container) return;
 
-export default function ArticlePages({ title, blocks }: { title: string; blocks: Block[] }) {
-    const sections = toSections(blocks);
-    const pages = toPages(sections);
-    const [active, setActive] = useState(0);
-
-    useEffect(() => {
-        const onScroll = () => {
-            const nodes = Array.from(document.querySelectorAll<HTMLElement>("[data-section]"));
-            const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-            const passed = nodes.filter((n) => n.getBoundingClientRect().top <= 180).length;
-            setActive(atBottom ? nodes.length - 1 : Math.max(0, passed - 1));
-        };
-        onScroll();
-        window.addEventListener("scroll", onScroll, { passive: true });
-        return () => window.removeEventListener("scroll", onScroll);
-    }, []);
-
-    return (
-        <div className="mx-auto grid max-w-7xl gap-10  px-5 py-14 lg:grid-cols-[280px_1fr]">
-            <nav aria-label="On this page" className="lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:self-start lg:overflow-y-auto">
-                <p className="font-bold">On this page</p>
-                <ol className="mt-4 border-l border-border">
-                    {sections.map((s, i) => (
-                        <li key={s.title}>
-                            <a href={`#section-${i + 1}`} aria-current={active === i ? "location" : undefined}
-                                className={`-ml-px flex gap-3 border-l-2 py-2.5 pl-5 text-sm transition ${active === i ? "border-gold font-bold text-accent" : "border-transparent text-muted hover:text-accent"}`}>
-                                <span className="text-xs leading-5 opacity-60">{String(i + 1).padStart(2, "0")}</span>
-                                {s.title}
-                            </a>
-                        </li>
-                    ))}
-                </ol>
-            </nav>
-
-            <div className="mx-auto w-full max-w-[800px] space-y-8">
-                {pages.map((page, p) => (
-                    <div key={p} aria-label={`Page ${p + 1}`}
-                        className="flex flex-col border border-border bg-surface px-6 py-8 shadow-xl sm:min-h-[1000px] sm:px-16 sm:py-12">
-                        <p className="flex justify-between gap-4 border-b border-border pb-3 text-xs text-muted">
-                            <span>{title}</span><span className="shrink-0">Acube AI</span>
-                        </p>
-                        <div className="flex-1">
-                            {page.map((s) => (
-                                <section key={s.title} id={`section-${s.index + 1}`} data-section className="mt-10 scroll-mt-28">
-                                    <h2 className="flex gap-3 text-2xl font-bold">
-                                        <span className="text-accent">{s.index + 1}.</span>{s.title}
-                                    </h2>
-                                    {s.blocks.map((b, j) => {
-                                        if (b.type === "list") return (
-                                            <ul key={j} className="mt-6 space-y-4">
-                                                {b.items!.map((item) => (
-                                                    <li key={item} className="flex gap-4 leading-7 text-muted">
-                                                        <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold/20 text-accent"><Check size={14} aria-hidden /></span>
-                                                        {item}
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        );
-                                        if (b.type === "callout") return <p key={j} className="mt-6 rounded-r-2xl border-l-4 border-gold bg-surface-secondary p-5 font-bold leading-7">{b.text}</p>;
-                                        return <p key={j} className="mt-6 text-lg leading-8 text-muted">{b.text}</p>;
-                                    })}
-                                </section>
-                            ))}
-                        </div>
-                        <p className="mt-10 border-t border-border pt-3 text-center text-xs text-muted">Page {p + 1} of {pages.length}</p>
-                    </div>
-                ))}
-            </div>
-        </div>
+    const nodes = Array.from(
+      container.querySelectorAll<HTMLElement>("h1, h2, h3")
     );
+
+    const usedIds = new Set<string>();
+
+    const items = nodes.map((node, index) => {
+      const baseId =
+        node.textContent
+          ?.trim()
+          .toLowerCase()
+          .replace(/[^\w\s-]/g, "")
+          .replace(/\s+/g, "-") || `section-${index + 1}`;
+
+      let id = baseId;
+      let count = 1;
+
+      while (usedIds.has(id)) {
+        id = `${baseId}-${count++}`;
+      }
+
+      usedIds.add(id);
+      node.id = id;
+
+      return {
+        id,
+        title: node.textContent?.trim() || `Section ${index + 1}`,
+      };
+    });
+
+    setHeadings(items);
+    setActive(0);
+
+    const onScroll = () => {
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+
+      const passed = nodes.filter(
+        (node) => node.getBoundingClientRect().top <= 180
+      ).length;
+
+      setActive(
+        atBottom
+          ? Math.max(0, items.length - 1)
+          : Math.max(0, passed - 1)
+      );
+    };
+
+    onScroll();
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [safeContent]);
+
+  return (
+    <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 lg:grid-cols-[280px_1fr]">
+
+      {/* Table of Contents */}
+      <nav
+        aria-label="On this page"
+        className="lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:self-start lg:overflow-y-auto"
+      >
+        <p className="font-bold">On this page</p>
+
+        {headings.length > 0 ? (
+          <ol className="mt-4 border-l border-border">
+            {headings.map((heading, index) => (
+              <li key={heading.id}>
+                <a
+                  href={`#${heading.id}`}
+                  aria-current={
+                    active === index ? "location" : undefined
+                  }
+                  className={`-ml-px flex gap-3 border-l-2 py-2.5 pl-5 text-sm transition ${
+                    active === index
+                      ? "border-gold font-bold text-accent"
+                      : "border-transparent text-muted hover:text-accent"
+                  }`}
+                >
+                  <span className="text-xs leading-5 opacity-60">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  {heading.title}
+                </a>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p className="mt-4 text-sm text-muted">
+            No sections available.
+          </p>
+        )}
+      </nav>
+
+      {/* API Blog Content */}
+      <div className="mx-auto w-full max-w-[800px]">
+        <div className="flex min-h-[600px] flex-col border border-border bg-surface px-6 py-8 shadow-xl sm:px-16 sm:py-12">
+
+          <p className="flex justify-between gap-4 border-b border-border pb-3 text-xs text-muted">
+            <span>{title}</span>
+            <span className="shrink-0">Acube AI</span>
+          </p>
+
+          <div
+            ref={contentRef}
+            className="
+              prose prose-invert mt-8 max-w-none flex-1 leading-8
+              [&_h1]:mb-5 [&_h1]:mt-10 [&_h1]:text-3xl [&_h1]:font-bold
+              [&_h2]:mb-4 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-bold
+              [&_h3]:mb-3 [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-bold
+              [&_p]:my-5 [&_p]:leading-8
+              [&_ul]:my-5 [&_ul]:list-disc [&_ul]:pl-6
+              [&_ol]:my-5 [&_ol]:list-decimal [&_ol]:pl-6
+              [&_li]:my-2
+              [&_a]:text-accent [&_a]:underline
+              [&_blockquote]:border-l-4 [&_blockquote]:border-gold
+              [&_blockquote]:bg-surface-secondary [&_blockquote]:p-5
+              [&_img]:my-6 [&_img]:rounded-xl
+            "
+            dangerouslySetInnerHTML={{ __html: safeContent }}
+          />
+
+          <p className="mt-10 border-t border-border pt-3 text-center text-xs text-muted">
+            Acube AI
+          </p>
+        </div>
+      </div>
+    </div>
+  );
 }

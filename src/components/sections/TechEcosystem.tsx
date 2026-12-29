@@ -41,14 +41,14 @@ export default function TechEcosystem() {
 
       <div className="mt-12 space-y-4 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
         {rows.map((tools, row) => (
-          <div key={row} className="tech-row flex w-max">
+          <div key={row} className="tech-row flex w-max ">
             {/* The list is repeated so the loop has no gap */}
             {[0, 1, 2, 3].map((copy) => (
               <ul key={copy} aria-hidden={copy > 0} className={`flex shrink-0 gap-4 py-1 pr-4 ${copy > 0 ? "tech-copy" : ""}`}>
                 {tools.map(({ name, icon: Icon, color }) => (
-                  <li key={name} className="group flex items-center gap-3 whitespace-nowrap rounded-2xl border border-border bg-surface px-4 py-3 text-sm font-bold transition hover:border-gold hover:shadow-lg hover:shadow-gold/20 sm:px-6 sm:py-4 sm:text-lg">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface-secondary transition-transform duration-300 group-hover:scale-110">
-                      <Icon aria-hidden size={24} style={{ color }} />
+                  <li key={name} className="group flex items-center gap-3 whitespace-nowrap rounded-2xl border border-border bg-surface-secondary px-4 py-3 text-sm font-bold transition hover:border-gold hover:shadow-lg hover:shadow-gold/20 sm:px-6 sm:py-4 sm:text-lg">
+                    <span className="flex h-13 w-13 items-center justify-center rounded-xl bg-surface transition-transform duration-300 group-hover:scale-110">
+                      <Icon aria-hidden size={40} style={{ color }} />
                     </span>
                     {name}
                   </li>

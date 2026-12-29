@@ -4,6 +4,8 @@ import { animate, motion, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { Rocket, Building2, Factory, BrainCircuit } from "lucide-react";
 
+const HEX = "[clip-path:polygon(50%_0,100%_25%,100%_75%,50%_100%,0_75%,0_25%)]";
+
 const stats = [
   { icon: Rocket, value: 100, label: "Projects" },
   { icon: Building2, value: 25, label: "Enterprise Clients" },
@@ -37,30 +39,42 @@ function Counter({ value }: { value: number }) {
 
 export default function Stats() {
   return (
-    <section className="container-main py-14 sm:py-20" aria-label="Company highlights">
-      <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-        {stats.map(({ icon: Icon, value, title, label }, i) => (
-          <motion.div
-            key={label}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: i * 0.12 }}
-            className="group relative overflow-hidden rounded-3xl border border-border bg-surface px-3 py-7 text-center transition-colors hover:border-gold sm:py-9"
-          >
-            <div className="absolute inset-x-8 top-0 h-[3px] rounded-b-full bg-gradient-to-r from-gold to-gold-light" />
+    <section className="container-main py-8 sm:py-12" aria-label="Company highlights">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="relative overflow-hidden rounded-[1.75rem] border border-gold/30 bg-gradient-to-br from-surface via-surface to-surface-secondary shadow-xl shadow-gold/10"
+      >
+        {/* Gold line along the top and a faint cube in the corner */}
+        <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-gold to-transparent" />
+        <svg aria-hidden viewBox="0 0 200 216" className="pointer-events-none absolute -right-8 -top-10 w-44 opacity-[0.08]">
+          <g fill="none" stroke="#b08000" strokeWidth="1.5">
+            <polygon points="100,4 190,56 190,160 100,212 10,160 10,56" />
+            <path d="M10 56L100 108L190 56M100 108V212M40 70L70 40L130 50L160 80M60 120L100 150L150 125" />
+          </g>
+        </svg>
 
-            <div className="btn-gold mx-auto flex h-14 w-12 items-center justify-center transition-transform duration-500 [clip-path:polygon(50%_0,100%_25%,100%_75%,50%_100%,0_75%,0_25%)] group-hover:rotate-[360deg]">
-              <Icon size={22} />
-            </div>
-
-            <div className="gradient-text mt-4 flex min-h-12 items-center justify-center text-3xl font-bold sm:text-5xl">
-              {value ? <Counter value={value} /> : <span className="text-2xl sm:text-4xl">{title}</span>}
-            </div>
-            <p className="mt-2 text-sm font-medium text-muted">{label}</p>
-          </motion.div>
-        ))}
-      </div>
+        <ul className="relative grid grid-cols-2 lg:grid-cols-4">
+          {stats.map(({ icon: Icon, value, title, label }, i) => (
+            <li
+              key={label}
+              className={`group flex items-center gap-3 px-4 py-5 sm:gap-4 sm:px-7 sm:py-6 ${i % 2 === 1 ? "border-l border-border" : ""} ${i > 1 ? "border-t border-border lg:border-t-0" : ""} ${i > 0 ? "lg:border-l lg:border-border" : ""}`}
+            >
+              <span className={`btn-gold flex h-12 w-[42px] shrink-0 items-center justify-center transition-transform duration-500 group-hover:rotate-[360deg] ${HEX}`}>
+                <Icon size={19} aria-hidden />
+              </span>
+              <span className="min-w-0 leading-tight">
+                <span className="gradient-text block text-2xl font-bold sm:text-3xl">
+                  {value ? <Counter value={value} /> : title}
+                </span>
+                <span className="mt-0.5 block text-xs font-medium text-muted sm:text-sm">{label}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </motion.div>
     </section>
   );
 }

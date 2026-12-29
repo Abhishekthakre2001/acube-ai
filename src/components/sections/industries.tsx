@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Jost } from "next/font/google";
-import { ArrowUpRight, Factory, Landmark, HeartPulse, ShoppingBag, GraduationCap, WalletCards } from "lucide-react";
+import { ArrowUpRight, Factory, Landmark, HeartPulse, ShoppingBag, GraduationCap, WalletCards, Pickaxe } from "lucide-react";
 
 const jost = Jost({ subsets: ["latin"], weight: ["300", "500", "700"] });
 
@@ -13,24 +13,43 @@ const HEX = "[clip-path:polygon(50%_0,100%_25%,100%_75%,50%_100%,0_75%,0_25%)]";
 const unsplash = (id: string) => `https://unsplash.com/photos/${id}/download?force=true&w=1400`;
 
 const industries = [
-  { name: "Manufacturing", href: "/industry-manufacturing", icon: Factory,
+  {
+    name: "Manufacturing", href: "/industry-manufacturing", icon: Factory,
     text: "Quality, safety and connected plant operations.",
-    photo: "https://images.unsplash.com/photo-1647427060118-4911c9821b82?fm=jpg&q=70&w=1400&auto=format&fit=crop" },
-  { name: "Government", href: "/industry-government", icon: Landmark,
+    photo: "https://images.unsplash.com/photo-1647427060118-4911c9821b82?fm=jpg&q=70&w=1400&auto=format&fit=crop"
+  },
+  {
+    name: "Government PSU's", href: "/industry-government", icon: Landmark,
     text: "Secure citizen platforms and accountable public administration.",
-    photo: 'https://t3.ftcdn.net/jpg/19/84/77/60/360_F_1984776084_RLO4C8nZd9dGDgnKP8P0hE6oNDqLdEGd.jpg'},
-  { name: "Healthcare", href: "/industry-healthcare", icon: HeartPulse,
-    text: "Connected care operations and decision support.",
-    photo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJNGbynElxb2M6XjmesYTeA88PwB2VKdWhfMEUJCcXwVS6Jht_qMrjHg&s=10' },
-  { name: "Retail", href: "/industry-retail", icon: ShoppingBag,
-    text: "Customer, inventory and store performance intelligence.",
-    photo: 'https://media.istockphoto.com/id/1556119299/photo/empty-aisles-at-a-supermarket.jpg?s=612x612&w=0&k=20&c=jsJAvDjAY2DAMyWE2NMNcr4IguRZjWb_zcspLwMQ6ko=' },
-  { name: "Education", href: "/industry-education", icon: GraduationCap,
+    photo: 'https://t3.ftcdn.net/jpg/19/84/77/60/360_F_1984776084_RLO4C8nZd9dGDgnKP8P0hE6oNDqLdEGd.jpg'
+  },
+{
+  name: "Mining",
+  href: "/industry-mining",
+  icon: Pickaxe,
+  text: "Smart mining operations, resource optimization, and safer, more sustainable extraction.",
+  photo: "https://images.unsplash.com/photo-1516937941344-00b4e0337589"
+},
+  {
+    name: "Education", href: "/industry-education", icon: GraduationCap,
     text: "Digital learning operations and institutional analytics.",
-    photo: 'https://images.pexels.com/photos/8423020/pexels-photo-8423020.jpeg?cs=srgb&dl=pexels-pavel-danilyuk-8423020.jpg&fm=jpg' },
-  { name: "Fintech", href: "/industry-finance", icon: WalletCards,
+    photo: 'https://images.pexels.com/photos/8423020/pexels-photo-8423020.jpeg?cs=srgb&dl=pexels-pavel-danilyuk-8423020.jpg&fm=jpg'
+  },
+   { name: "Fintech", href: "/industry-finance", icon: WalletCards,
     text: "Secure digital experiences, analytics and automation.",
     photo: 'https://asset.peoplematters.in/images/a9af7e42-1263-42e6-9688-37eaa6a058bf.jpg' },
+  {
+    name: "Retail", href: "/industry-retail", icon: ShoppingBag,
+    text: "Customer, inventory and store performance intelligence.",
+    photo: 'https://media.istockphoto.com/id/1556119299/photo/empty-aisles-at-a-supermarket.jpg?s=612x612&w=0&k=20&c=jsJAvDjAY2DAMyWE2NMNcr4IguRZjWb_zcspLwMQ6ko='
+  },
+
+
+  {
+    name: "Healthcare", href: "/industry-healthcare", icon: HeartPulse,
+    text: "Connected care operations and decision support.",
+    photo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJNGbynElxb2M6XjmesYTeA88PwB2VKdWhfMEUJCcXwVS6Jht_qMrjHg&s=10'
+  },
 ];
 
 // The photo sits on a gold-and-black gradient, so a failed image still looks designed
