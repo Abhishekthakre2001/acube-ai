@@ -55,10 +55,10 @@ export default function BlogList() {
 
   return (
     <>
-      <Breadcrumb
+      {/* <Breadcrumb
         items={[{ label: "Insights" }]}
         className="m-8"
-      />
+      /> */}
 
       <header className="bg-surface-secondary py-14 text-center">
         <div className="container-main">

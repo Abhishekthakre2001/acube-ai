@@ -12,6 +12,9 @@ const axiosInstance = axios.create({
 
 // Attach token to requests in the browser.
 axiosInstance.interceptors.request.use((config) => {
+  if (config.data instanceof FormData) {
+    delete config.headers["Content-Type"];
+  }
   if (typeof window !== "undefined") {
     const token = sessionStorage.getItem("auth_token");
 

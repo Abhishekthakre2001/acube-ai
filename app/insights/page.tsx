@@ -16,7 +16,7 @@ const items = [
 export default function InsightsIndexPage() {
   return (
     <div className="pb-20">
-      <Breadcrumb items={[{ label: "Insights", href: "/insights" }]} className="m-8" />
+      {/* <Breadcrumb items={[{ label: "Insights", href: "/insights" }]} className="m-8" /> */}
       <header className="bg-surface-secondary py-14 text-center">
         <div className="container-main">
           <p className="text-sm font-bold uppercase text-accent">Insights</p>

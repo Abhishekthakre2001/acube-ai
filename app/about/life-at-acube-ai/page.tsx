@@ -1,9 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import { BookOpen, Users, Target, MessageSquareText, ShieldCheck, Sparkles, HeartHandshake, PartyPopper, Trophy, Gamepad2, Smile } from "lucide-react";
 import Breadcrumb from "../../../src/components/ui/Breadcrumb"; // adjust if Breadcrumb lives elsewhere
 import Image from "next/image";
+import { eventsService } from "@/src/services/events.service";
+import type { EventRecord } from "@/src/types/events";
 
 const HEX = "[clip-path:polygon(50%_0,100%_25%,100%_75%,50%_100%,0_75%,0_25%)]";
 const eyebrow = "flex items-center gap-3 text-sm font-bold uppercase text-accent";
@@ -75,9 +78,22 @@ const reveal = {
 };
 
 export default function LifeAtAcube() {
+    const [events, setEvents] = useState<EventRecord[]>([]);
+
+    useEffect(() => {
+        eventsService.listEvents().then(setEvents).catch(() => {});
+    }, []);
+
+    const resolveEventImg = (url: string) => {
+        if (url.startsWith("/uploads/")) {
+            const base = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api/v1").replace(/\/api\/v1\/?$/, "");
+            return `${base}${url}`;
+        }
+        return url;
+    };
     return (
         <>
-            <Breadcrumb items={[{ label: "Life at Acube AI", href: "/life-at-acube-ai" }]} className="m-8" />
+            {/* <Breadcrumb items={[{ label: "Life at Acube AI", href: "/life-at-acube-ai" }]} className="m-8" /> */}
 
 
             {/* One team */}
@@ -136,19 +152,35 @@ export default function LifeAtAcube() {
                     </motion.div>
 
                     <ul className="mt-12 grid auto-rows-[260px] gap-4 sm:grid-cols-2 lg:auto-rows-[230px] lg:grid-cols-4">
-                        {moments.map(({ icon: Icon, tag, title, photo, span }, i) => (
-                            <motion.li key={tag} {...reveal} transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
-                                style={photoStyle(photo)}
-                                className={`group relative flex flex-col justify-end overflow-hidden rounded-3xl bg-cover bg-center p-6 text-white shadow-lg ${span}`}>
-                                <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent transition-opacity group-hover:from-black/95" />
-                                <span aria-hidden className="absolute inset-3 rounded-2xl border border-white/0 transition-colors duration-500 group-hover:border-gold/60" />
-                                <span className={`btn-gold absolute left-5 top-5 flex h-12 w-11 items-center justify-center transition-transform duration-500 group-hover:scale-110 ${HEX}`}><Icon size={20} aria-hidden /></span>
-                                <span className="relative">
-                                    <span className="text-xs font-bold uppercase tracking-widest text-[#fbe85a]">{tag}</span>
-                                    <span className="mt-2 block text-xl font-bold leading-snug sm:text-2xl">{title}</span>
-                                </span>
-                            </motion.li>
-                        ))}
+                        {events.length > 0
+                            ? events.map((ev, i) => (
+                                <motion.li key={ev.id} {...reveal} transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
+                                    style={{ backgroundImage: `url('${resolveEventImg(ev.image_url)}')` }}
+                                    className={`group relative flex flex-col justify-end overflow-hidden rounded-3xl bg-cover bg-center p-6 text-white shadow-lg ${i === 0 ? "sm:col-span-2 lg:row-span-2" : ""}`}>
+                                    <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent transition-opacity group-hover:from-black/95" />
+                                    <span aria-hidden className="absolute inset-3 rounded-2xl border border-white/0 transition-colors duration-500 group-hover:border-gold/60" />
+                                    <span className={`btn-gold absolute left-5 top-5 flex h-12 w-11 items-center justify-center transition-transform duration-500 group-hover:scale-110 ${HEX}`}>
+                                        <i className={`bi ${ev.icon || "bi-calendar-event"} text-xl`} aria-hidden />
+                                    </span>
+                                    <span className="relative">
+                                        <span className="text-xs font-bold uppercase tracking-widest text-[#fbe85a]">{ev.title}</span>
+                                        <span className="mt-2 block text-lg font-bold leading-snug sm:text-xl">{ev.description}</span>
+                                    </span>
+                                </motion.li>
+                            ))
+                            : moments.map(({ icon: Icon, tag, title, photo, span }, i) => (
+                                <motion.li key={tag} {...reveal} transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
+                                    style={photoStyle(photo)}
+                                    className={`group relative flex flex-col justify-end overflow-hidden rounded-3xl bg-cover bg-center p-6 text-white shadow-lg ${span}`}>
+                                    <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent transition-opacity group-hover:from-black/95" />
+                                    <span aria-hidden className="absolute inset-3 rounded-2xl border border-white/0 transition-colors duration-500 group-hover:border-gold/60" />
+                                    <span className={`btn-gold absolute left-5 top-5 flex h-12 w-11 items-center justify-center transition-transform duration-500 group-hover:scale-110 ${HEX}`}><Icon size={20} aria-hidden /></span>
+                                    <span className="relative">
+                                        <span className="text-xs font-bold uppercase tracking-widest text-[#fbe85a]">{tag}</span>
+                                        <span className="mt-2 block text-xl font-bold leading-snug sm:text-2xl">{title}</span>
+                                    </span>
+                                </motion.li>
+                            ))}
                     </ul>
                 </div>
             </section>

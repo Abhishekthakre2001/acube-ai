@@ -22,10 +22,10 @@ const toc = [
 export default function TermsAndConditionsPage() {
   return (
     <article className="pb-20">
-      <Breadcrumb
+      {/* <Breadcrumb
         items={[{ label: "Terms & Conditions", href: "/terms-and-conditions" }]}
         className="m-8"
-      />
+      /> */}
 
       <header className="border-b border-border bg-surface-secondary py-14">
         <div className="container-main">
@@ -45,13 +45,13 @@ export default function TermsAndConditionsPage() {
 
           <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-2">
             {toc.map((item) => (
-              <a
+              <Link
                 key={item.id}
                 href={`#${item.id}`}
                 className="rounded-full border border-border bg-surface px-4 py-1.5 text-xs font-semibold transition hover:border-gold hover:text-accent"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </nav>
         </div>
@@ -246,9 +246,9 @@ export default function TermsAndConditionsPage() {
             AI:
           </p>
           <p>
-            <a href="mailto:info@acubeai.com" className="font-semibold text-accent underline">
+            <Link href="mailto:info@acubeai.com" className="font-semibold text-accent underline">
               info@acubeai.com
-            </a>{" "}
+            </Link>{" "}
             · +91 98604 44150 · +91 70307 77615
           </p>
           <p>

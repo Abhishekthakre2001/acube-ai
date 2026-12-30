@@ -17,7 +17,7 @@ const links = [
 export default function AboutIndexPage() {
   return (
     <div className="pb-20">
-      <Breadcrumb items={[{ label: "About", href: "/about" }]} className="m-8" />
+      {/* <Breadcrumb items={[{ label: "About", href: "/about" }]} className="m-8" /> */}
       <header className="bg-surface-secondary py-14 text-center">
         <div className="container-main">
           <p className="text-sm font-bold uppercase text-accent">About Us</p>

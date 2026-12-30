@@ -94,7 +94,7 @@ export default function EnquiryForm({ service }: { service: string }) {
       });
       form.reset();
       refreshCaptcha();
-      setMessage("Thank you! Your enquiry has been submitted.");
+      setMessage("Thank you! Your enquiry has been submitted and a confirmation email has been sent.");
     } catch (err) {
       setMessage(
         err instanceof Error
@@ -107,11 +107,33 @@ export default function EnquiryForm({ service }: { service: string }) {
   }
 
   return (
-    <form
-      id="enquiry"
-      onSubmit={handleSubmit}
-      className="scroll-mt-20 space-y-3 rounded-3xl border border-border border-t-[3px] border-t-gold bg-surface p-5 shadow-xl shadow-gold/10 sm:p-6"
-    >
+    <>
+      {message && (
+        <div
+          role="status"
+          aria-live="polite"
+          className={`fixed right-5 top-24 z-50 flex max-w-sm items-center gap-3 rounded-2xl border px-4 py-3 text-sm font-semibold shadow-xl backdrop-blur-md ${
+            message.startsWith("Thank you")
+              ? "border-emerald-500/40 bg-emerald-950/90 text-emerald-100"
+              : "border-red-500/40 bg-red-950/90 text-red-100"
+          }`}
+        >
+          <span>{message}</span>
+          <button
+            type="button"
+            onClick={() => setMessage("")}
+            aria-label="Dismiss notification"
+            className="ml-auto text-xs opacity-70 hover:opacity-100"
+          >
+            ✕
+          </button>
+        </div>
+      )}
+      <form
+        id="enquiry"
+        onSubmit={handleSubmit}
+        className="scroll-mt-20 space-y-3 rounded-3xl border border-border border-t-[3px] border-t-gold bg-surface p-5 shadow-xl shadow-gold/10 sm:p-6"
+      >
       <h2 className="text-xl font-bold">Discuss your requirement</h2>
 
       <input
@@ -187,5 +209,6 @@ export default function EnquiryForm({ service }: { service: string }) {
         {submitting ? "Submitting..." : "Submit Enquiry"}
       </button>
     </form>
+    </>
   );
 }

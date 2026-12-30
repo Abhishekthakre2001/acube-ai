@@ -125,7 +125,7 @@ export default function Products() {
             <header className="relative overflow-hidden border-b border-border bg-surface-secondary py-10">
                 <div aria-hidden className={`absolute -right-10 -top-16 h-72 w-64 bg-gold/15 ${HEX}`} />
                 <div className="container-main relative">
-                    <Breadcrumb items={[{ label: "Products & Platforms" }]} />
+                    {/* <Breadcrumb items={[{ label: "Products & Platforms" }]} /> */}
                     <h1 className="mt-8 max-w-3xl text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
                         Enterprise platforms <span className="gradient-text">ready to adapt</span>
                     </h1>

@@ -32,6 +32,8 @@ export default function AdminLayout({
     ? "enquiries"
     : pathname.includes("/admin/blogs")
     ? "blogs"
+    : pathname.includes("/admin/events")
+    ? "events"
     : "overview";
 
   function handleNavigate(next: View) {
@@ -40,6 +42,7 @@ export default function AdminLayout({
     else if (next === "applications") router.push("/admin/applications");
     else if (next === "enquiries") router.push("/admin/enquiries");
     else if (next === "blogs") router.push("/admin/blogs");
+    else if (next === "events") router.push("/admin/events");
     else router.push("/admin/dashboard");
   }
 

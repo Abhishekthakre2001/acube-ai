@@ -208,9 +208,8 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 backdrop-blur-xl transition-shadow ${
-        scrolled ? "shadow-lg shadow-black/10" : ""
-      }`}
+      className={`sticky top-0 z-50 backdrop-blur-xl transition-shadow ${scrolled ? "shadow-lg shadow-black/10" : ""
+        }`}
       style={{
         background: "color-mix(in srgb, var(--background) 90%, transparent)",
       }}
@@ -261,11 +260,10 @@ export default function Header() {
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`flex items-center gap-1 rounded-full px-3.5 py-2 text-[13px] font-medium transition ${
-                    isActive(item.href)
+                  className={`flex items-center gap-1 rounded-full px-3.5 py-2 text-[13px] font-medium transition ${isActive(item.href)
                       ? "bg-gradient-to-r from-gold to-gold-light text-on-gold"
                       : "hover:bg-surface-secondary hover:text-accent"
-                  }`}
+                    }`}
                 >
                   {item.label}
 
@@ -451,9 +449,8 @@ export default function Header() {
 
                     <ChevronDown
                       size={19}
-                      className={`transition-transform ${
-                        expanded ? "rotate-180" : ""
-                      }`}
+                      className={`transition-transform ${expanded ? "rotate-180" : ""
+                        }`}
                     />
                   </button>
 
@@ -508,9 +505,8 @@ export default function Header() {
 
               <ChevronDown
                 size={19}
-                className={`transition-transform ${
-                  openMenu === "services" ? "rotate-180" : ""
-                }`}
+                className={`transition-transform ${openMenu === "services" ? "rotate-180" : ""
+                  }`}
               />
             </button>
 

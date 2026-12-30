@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
     ArrowUpRight, Briefcase, Check, ChevronDown, Clock, Globe, GraduationCap, HeartHandshake,
     Lightbulb, MapPin, Rocket, Search, Sparkles, Users, Handshake, X,
@@ -88,19 +89,13 @@ export default function Careers() {
 
         setApplyLoading(true);
         setApplyMessage("");
-        const fd = new FormData(e.currentTarget);
+        const form = e.currentTarget;
+        const fd = new FormData(form);
 
         try {
-            await jobsService.applyToJob(applyingJob.id, {
-                applicant_name: String(fd.get("applicant_name") || "").trim(),
-                applicant_email: String(fd.get("applicant_email") || "").trim(),
-                applicant_phone: String(fd.get("applicant_phone") || "").trim(),
-                experience: String(fd.get("experience") || "").trim(),
-                resume_url: String(fd.get("resume_url") || "").trim(),
-                cover_note: String(fd.get("cover_note") || "").trim(),
-            });
+            await jobsService.applyToJob(applyingJob.id, fd);
             setApplyMessage("Application submitted successfully! Our team will review it soon.");
-            e.currentTarget.reset();
+            form.reset();
         } catch (err) {
             setApplyMessage(err instanceof Error ? err.message : "Failed to submit application.");
         } finally {
@@ -148,7 +143,7 @@ export default function Careers() {
 
     return (
         <>
-            <Breadcrumb items={[{ label: "Careers", href: "/careers" }]} className="m-8" />
+            {/* <Breadcrumb items={[{ label: "Careers", href: "/careers" }]} className="m-8" /> */}
             {/* Banner */}
             <header className="relative isolate overflow-hidden border-b border-border">
                 {/* Background effects */}
@@ -458,10 +453,10 @@ export default function Careers() {
                                                                 Apply for this role <ArrowUpRight size={18} aria-hidden />
                                                             </button>
                                                         ) : (
-                                                            <a href={`mailto:${HR_EMAIL}?subject=${encodeURIComponent(`Application: ${job.title}`)}`}
+                                                            <Link href={`mailto:${HR_EMAIL}?subject=${encodeURIComponent(`Application: ${job.title}`)}`}
                                                                 className="btn-gold inline-flex items-center gap-2 rounded-full px-7 py-4 shadow-lg shadow-gold/30 transition hover:-translate-y-1">
                                                                 Apply for this role <ArrowUpRight size={18} aria-hidden />
-                                                            </a>
+                                                            </Link>
                                                         )}
                                                     </div>
                                                 </div>
@@ -526,9 +521,12 @@ export default function Careers() {
                                     className="w-full rounded-xl border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-gold"
                                 />
                                 <input
-                                    name="resume_url"
-                                    placeholder="Resume / Portfolio URL"
-                                    className="w-full rounded-xl border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-gold"
+                                    type="file"
+                                    name="resume"
+                                    accept=".pdf,.doc,.docx"
+                                    required
+                                    aria-label="Upload Resume (PDF, DOC, DOCX)"
+                                    className="w-full rounded-xl border border-border bg-transparent px-4 py-2.5 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-gold/15 file:px-3 file:py-1 file:text-xs file:font-semibold file:text-accent outline-none focus:border-gold"
                                 />
                             </div>
                             <textarea

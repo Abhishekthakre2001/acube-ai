@@ -34,12 +34,12 @@ export default function ContactPage({
 }) {
     return (
         <>
-            <Breadcrumb
+            {/* <Breadcrumb
                 className="m-8"
                 items={[
                     { label: "Contact" }
                 ]}
-            />
+            /> */}
             <section className="relative isolate overflow-hidden px-5 py-12 lg:py-20">
 
                 <div aria-hidden className="pointer-events-none absolute left-1/4 top-0 -z-10 h-[420px] w-[700px] max-w-full -translate-x-1/2 rounded-full bg-gold/20 blur-[140px]" />

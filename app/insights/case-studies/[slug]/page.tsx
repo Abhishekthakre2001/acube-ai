@@ -73,12 +73,12 @@ export default async function CaseStudyDetails({
 
         <div className="container-main relative py-14 sm:py-20 lg:py-28">
 
-          <Breadcrumb
+          {/* <Breadcrumb
             items={[
               { label: "Case Studies", href: "/case-studies" },
               { label: study.industry },
             ]}
-          />
+          /> */}
 
           <div className="mt-16 grid items-center gap-14 lg:grid-cols-[1.2fr_0.8fr]">
 
@@ -108,13 +108,13 @@ export default async function CaseStudyDetails({
                   <ArrowUpRight size={19} />
                 </Link>
 
-                <Link
+                {/* <Link
                   href="/case-studies"
                   className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-4 font-semibold transition hover:border-gold hover:text-accent"
                 >
                   Explore More
                   <ArrowRight size={18} />
-                </Link>
+                </Link> */}
               </div>
             </div>
 
@@ -470,13 +470,13 @@ export default async function CaseStudyDetails({
 
           <div className="mt-16 flex flex-col justify-between gap-5 border-t border-border pt-8 sm:flex-row sm:items-center">
 
-            <Link
+            {/* <Link
               href="/case-studies"
               className="inline-flex items-center gap-3 font-semibold text-muted transition hover:text-accent"
             >
               <ArrowLeft size={19} />
               Back to all case studies
-            </Link>
+            </Link> */}
 
             <p className="text-xs font-bold tracking-[0.18em] text-muted">
               ACUBE AI · STRATEGY · ENGINEERING · OUTCOMES

@@ -83,10 +83,10 @@ export default function Article() {
 
   return (
     <article>
-      <Breadcrumb
+      {/* <Breadcrumb
         items={[{ label: "Blog", href: "/insights/blog" }]}
         className="m-8"
-      />
+      /> */}
 
       <header className="border-b border-border bg-surface-secondary py-12">
         <div className="mx-auto max-w-7xl px-5">

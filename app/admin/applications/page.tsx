@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { jobsService } from "@/src/services/jobs.service";
 import type {
   ApplicationStatus,
@@ -90,15 +91,21 @@ export default function AdminApplicationsPage() {
                   {app.applicant_email} · {app.applicant_phone}
                   {app.experience ? ` · Exp: ${app.experience}` : ""}
                 </p>
-                {app.resume_url && (
-                  <a
-                    href={app.resume_url}
+                {app.resume_url ? (
+                  <Link
+                    href={
+                      app.resume_url.startsWith("/uploads/")
+                        ? `${(process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api/v1").replace(/\/api\/v1\/?$/, "")}${app.resume_url}`
+                        : app.resume_url
+                    }
                     target="_blank"
-                    rel="noreferrer"
-                    className="inline-block text-xs font-semibold text-accent underline"
+                    rel="noopener noreferrer"
+                    className="btn-gold inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
                   >
-                    View Resume / Portfolio
-                  </a>
+                    View Resume
+                  </Link>
+                ) : (
+                  <span className="text-xs text-muted">No resume uploaded</span>
                 )}
                 {app.cover_note && (
                   <p className="text-xs text-muted">{app.cover_note}</p>

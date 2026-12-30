@@ -77,10 +77,10 @@ export default function ServiceView({ slug }: { slug: string }) {
     <>
       <section className="flex min-h-[calc(100svh-85px)] items-center bg-surface-secondary py-6">
         <div className="container-main w-full">
-          <Breadcrumb
+          {/* <Breadcrumb
             className="mb-4"
             items={[{ label: "Services", href: "/services" }, { label: name }]}
-          />
+          /> */}
           <div className="grid items-center gap-8 lg:grid-cols-2">
             <motion.div {...reveal}>
               <span

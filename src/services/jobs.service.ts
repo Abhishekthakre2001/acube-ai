@@ -46,7 +46,7 @@ export const jobsService = {
 
   applyToJob: async (
     jobId: number,
-    payload: ApplyJobPayload
+    payload: ApplyJobPayload | FormData
   ): Promise<JobApplicationRecord> => {
     const res = await axiosInstance.post<{ data: JobApplicationRecord }>(
       `/jobs/${jobId}/apply`,

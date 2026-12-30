@@ -44,7 +44,7 @@ export default function Manufacturing() {
                 <div aria-hidden className={`absolute -right-10 -top-16 h-72 w-64 bg-gold/15 ${HEX}`} />
                 <div aria-hidden className={`absolute right-48 top-28 h-40 w-36 bg-gold/10 ${HEX}`} />
                 <div className="container-main relative">
-                    <Breadcrumb items={[{ label: "Industries", href: "/industries" }, { label: "Manufacturing" }]} />
+                    {/* <Breadcrumb items={[{ label: "Industries", href: "/industries" }, { label: "Manufacturing" }]} /> */}
                     <h1 className="mt-8 max-w-3xl text-balance text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
                         Industry 4.0 intelligence for <span className="gradient-text">manufacturing</span>
                     </h1>
@@ -58,7 +58,7 @@ export default function Manufacturing() {
                     <aside className="order-2 space-y-8 lg:order-1 lg:sticky lg:top-28 lg:self-start">
                         <nav aria-label="On this page" className="hidden border-l-2 border-border lg:block">
                             {sections.map((s) => (
-                                <a key={s.id} href={`#${s.id}`} className="-ml-[2px] block border-l-2 border-transparent py-2 pl-4 text-sm font-bold transition hover:border-gold hover:text-accent">{s.label}</a>
+                                <Link key={s.id} href={`#${s.id}`} className="-ml-[2px] block border-l-2 border-transparent py-2 pl-4 text-sm font-bold transition hover:border-gold hover:text-accent">{s.label}</Link>
                             ))}
                         </nav>
                         <div className="rounded-2xl border border-border border-t-[3px] border-t-gold bg-surface p-6">

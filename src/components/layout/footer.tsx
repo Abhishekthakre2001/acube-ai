@@ -112,7 +112,7 @@ export default function Footer() {
               />
             </Link>
 
-            <a
+            <Link
               href="https://in.linkedin.com/company/acube-ai"
               target="_blank"
               rel="noopener noreferrer"
@@ -125,18 +125,18 @@ export default function Footer() {
                 in
               </span>
               Follow us on LinkedIn
-            </a>
+            </Link>
           </div>
 
           <ul className="grid gap-3 sm:grid-cols-3">
             {contacts.map(({ label, href, icon: Icon }) => (
               <li key={href}>
-                <a href={href} className="group flex min-h-14 items-center gap-3 rounded-full border border-border bg-surface py-2 pl-3 pr-6 text-sm transition-colors hover:border-gold">
+                <Link href={href} className="group flex min-h-14 items-center gap-3 rounded-full border border-border bg-surface py-2 pl-3 pr-6 text-sm transition-colors hover:border-gold">
                   <span className={`flex h-10 w-9 shrink-0 items-center justify-center bg-surface-secondary text-accent group-hover:bg-gold group-hover:text-on-gold ${HEX}`}>
                     <Icon size={16} aria-hidden />
                   </span>
                   <span className="whitespace-nowrap">{label}</span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -164,7 +164,7 @@ export default function Footer() {
         {/* Offices */}
         <div className="grid gap-4 pb-12 md:grid-cols-2">
           {offices.map(({ city, address, href }) => (
-            <a
+            <Link
               key={city}
               href={href}
               target="_blank"
@@ -179,7 +179,7 @@ export default function Footer() {
                 <span className="mt-1 block text-sm leading-relaxed text-muted">{address}</span>
               </span>
               <ArrowUpRight size={18} aria-hidden className="shrink-0 text-muted group-hover:text-accent" />
-            </a>
+            </Link>
           ))}
         </div>
 
@@ -189,9 +189,9 @@ export default function Footer() {
           <div className="flex flex-wrap items-center justify-center gap-x-6">
             <Link href="/privacy-policy" className="inline-flex min-h-11 items-center hover:text-accent">Privacy Policy</Link>
             <Link href="/terms-and-conditions" className="inline-flex min-h-11 items-center hover:text-accent">Terms & Conditions</Link>
-            <a href="#top" className="inline-flex min-h-11 items-center gap-2 hover:text-accent">
+            <Link href="#top" className="inline-flex min-h-11 items-center gap-2 hover:text-accent">
               Back to top <ArrowUp size={14} aria-hidden />
-            </a>
+            </Link>
           </div>
         </div>
       </div>

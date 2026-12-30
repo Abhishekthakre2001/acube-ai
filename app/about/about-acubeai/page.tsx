@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, BrainCircuit, ChartNoAxesCombined, Workflow, Target, Eye, Building2 } from "lucide-react";
 import Breadcrumb from "../../../src/components/ui/Breadcrumb";
 import Image from "next/image";
+import Link from "next/link";
 
 const HEX = "[clip-path:polygon(50%_0,100%_25%,100%_75%,50%_100%,0_75%,0_25%)]";
 const eyebrow = "flex items-center gap-3 text-sm font-bold uppercase text-accent";
@@ -83,13 +84,13 @@ function CubeFigure() {
 export default function About() {
     return (
         <>
-            <Breadcrumb
+            {/* <Breadcrumb
                 className="m-8"
                 items={[
                     { label: "About", href: "/about" },
                     { label: "About Acubeai" },
                 ]}
-            />
+            /> */}
 
             {/* Capability overview + legal entity */}
             {/* <section className="section-padding" aria-labelledby="overview">
@@ -155,7 +156,7 @@ export default function About() {
                                 <div className="p-7 sm:p-9">
                                     <p className="leading-8 text-muted">{text}</p>
 
-                                    <a
+                                    <Link
                                         href={url}
                                         target="_blank"
                                         rel="noopener noreferrer"
@@ -164,7 +165,7 @@ export default function About() {
                                     >
                                         View LinkedIn Profile
                                         <ArrowUpRight size={16} aria-hidden />
-                                    </a>
+                                    </Link>
                                 </div>
                             </motion.article>
                         ))}
@@ -241,9 +242,9 @@ export default function About() {
                                 <div className="col-start-2 row-start-2 rounded-2xl border border-border bg-surface p-5 transition hover:border-gold hover:shadow-lg hover:shadow-gold/10 sm:col-start-3 sm:row-start-1">
                                     <p className="leading-7">{text}</p>
                                     {link && (
-                                        <a href={`${base}${link}`} className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-accent">
+                                        <Link href={`${base}${link}`} className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-accent">
                                             Explore milestone <ArrowUpRight size={15} aria-hidden />
-                                        </a>
+                                        </Link>
                                     )}
                                 </div>
                             </motion.li>

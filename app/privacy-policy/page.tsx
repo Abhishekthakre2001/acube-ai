@@ -39,12 +39,12 @@ export default function PrivacyPolicy() {
   return (
     <>
 
-      <Breadcrumb
+      {/* <Breadcrumb
         className="m-8"
         items={[
           { label: "Privacy Policy" },
         ]}
-      />
+      /> */}
       {/* Dark corporate banner in both themes */}
       {/* <header className="relative isolate overflow-hidden bg-[#0f0e0b] p-10 text-white ">
         <div className="hero-grid pointer-events-none absolute inset-0 -z-10" />
@@ -132,9 +132,9 @@ export default function PrivacyPolicy() {
           <Section id="contact" number={10} title="Contact and grievances">
             <p>For a privacy question, request or grievance, contact Web Beta Pvt Ltd / Acube AI:</p>
             <p className="flex flex-col items-start gap-1 font-semibold text-accent">
-              <a href="mailto:info@acubeai.com">info@acubeai.com</a>
-              <a href="tel:+919860444150">+91 98604 44150</a>
-              <a href="tel:+917030777615">+91 70307 77615</a>
+              <Link href="mailto:info@acubeai.com">info@acubeai.com</Link>
+              <Link href="tel:+919860444150">+91 98604 44150</Link>
+              <Link href="tel:+917030777615">+91 70307 77615</Link>
             </p>
             <div className="grid gap-4 xl:grid-cols-2">
               <address className="rounded-xl border border-border p-5 not-italic"><b className="block text-foreground">Nagpur Office</b>Plot No. 22, 4th Floor, Engineering House, Khamla-Pratap Nagar Rd, Pratap Nagar, Nagpur-440025</address>
@@ -150,9 +150,9 @@ export default function PrivacyPolicy() {
             <p className="text-2xl font-bold">Have a privacy question?</p>
             <p className="mt-2 text-white/70">Contact us about a request or grievance.</p>
           </div>
-          <a href="mailto:info@acubeai.com" className="btn-gold flex items-center gap-2 rounded-full px-6 py-4">
+          <Link href="mailto:info@acubeai.com" className="btn-gold flex items-center gap-2 rounded-full px-6 py-4">
             <Mail size={18} /> info@acubeai.com
-          </a>
+          </Link>
         </div>
       </div>
     </>

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { BrainCircuit, ChartNoAxesCombined, Workflow, Boxes } from "lucide-react";
 
 const hexagon = "[clip-path:polygon(50%_0,100%_25%,100%_75%,50%_100%,0_75%,0_25%)]";
@@ -98,7 +99,7 @@ export default function Capabilities() {
         <nav aria-label="Capabilities" className="sticky top-[76px] z-30 mt-10 flex justify-center">
           <div ref={tabs} className="flex max-w-full gap-1 overflow-x-auto rounded-full border border-border bg-surface/85 p-1.5 shadow-xl shadow-black/10 backdrop-blur-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {capabilities.map(({ id, name, icon: Icon }, i) => (
-              <a
+              <Link
                 key={id}
                 href={`#${id}`}
                 onClick={() => setActive(i)}
@@ -106,7 +107,7 @@ export default function Capabilities() {
                 className={`flex shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition ${active === i ? "btn-gold shadow-md shadow-gold/40" : "hover:bg-surface-secondary hover:text-accent"}`}
               >
                 <Icon size={16} className={active === i ? "" : "text-accent"} /> {name}
-              </a>
+              </Link>
             ))}
           </div>
         </nav>

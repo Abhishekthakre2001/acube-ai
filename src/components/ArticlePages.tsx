@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import DOMPurify from "dompurify";
 import { Check } from "lucide-react";
 
@@ -100,7 +101,7 @@ export default function ArticlePages({
           <ol className="mt-4 border-l border-border">
             {headings.map((heading, index) => (
               <li key={heading.id}>
-                <a
+                <Link
                   href={`#${heading.id}`}
                   aria-current={
                     active === index ? "location" : undefined
@@ -115,7 +116,7 @@ export default function ArticlePages({
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   {heading.title}
-                </a>
+                </Link>
               </li>
             ))}
           </ol>

@@ -52,10 +52,10 @@ const industries = [
 export default function IndustriesIndexPage() {
   return (
     <div className="pb-20">
-      <Breadcrumb
+      {/* <Breadcrumb
         items={[{ label: "Industries", href: "/industries" }]}
         className="m-8"
-      />
+      /> */}
 
       <header className="bg-surface-secondary py-14 text-center">
         <div className="container-main">

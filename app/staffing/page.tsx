@@ -21,7 +21,7 @@ export default function StaffingPage() {
     <div className="pb-20">
       <section className="flex min-h-[calc(100svh-85px)] items-center bg-surface-secondary py-6">
         <div className="container-main w-full">
-          <Breadcrumb items={[{ label: "Talent Augmentation", href: "/staffing" }]} className="mb-4" />
+          {/* <Breadcrumb items={[{ label: "Talent Augmentation", href: "/staffing" }]} className="mb-4" /> */}
           <div className="grid items-center gap-8 lg:grid-cols-2">
             <div>
               <p className="text-sm font-bold uppercase text-accent">Talent Augmentation</p>

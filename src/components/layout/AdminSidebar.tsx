@@ -2,9 +2,9 @@
 
 import { useEffect } from "react";
 import Image from "next/image";
-import { Briefcase, FileText, LayoutDashboard, LogOut, MessageSquare, Users, X } from "lucide-react";
+import { Briefcase, CalendarDays, FileText, LayoutDashboard, LogOut, MessageSquare, Users, X } from "lucide-react";
 
-export type View = "overview" | "enquiries" | "applications" | "openings" | "blogs";
+export type View = "overview" | "enquiries" | "applications" | "openings" | "blogs" | "events";
 
 type Props = {
   view: View;
@@ -22,6 +22,7 @@ const nav = [
   { id: "applications", label: "Applications", icon: Users },
   { id: "openings", label: "Openings", icon: Briefcase },
   { id: "blogs", label: "Blogs", icon: FileText },
+  { id: "events", label: "Events", icon: CalendarDays },
 ] as const;
 
 const focusRing = "outline-none focus-visible:ring-2 focus-visible:ring-gold";

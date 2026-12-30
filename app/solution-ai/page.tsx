@@ -15,7 +15,7 @@ export default function SolutionAiPage() {
 
   return (
     <div className="pb-20">
-      <Breadcrumb items={[{ label: "Artificial Intelligence", href: "/solution-ai" }]} className="m-8" />
+      {/* <Breadcrumb items={[{ label: "Artificial Intelligence", href: "/solution-ai" }]} className="m-8" /> */}
       <header className="bg-surface-secondary py-14 text-center">
         <div className="container-main">
           <p className="text-sm font-bold uppercase text-accent">Solutions · Artificial Intelligence</p>

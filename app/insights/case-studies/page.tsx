@@ -39,7 +39,7 @@ export default function CaseStudies() {
         />
 
         <div className="container-main relative">
-          <Breadcrumb items={[{ label: header.eyebrow }]} />
+          {/* <Breadcrumb items={[{ label: header.eyebrow }]} /> */}
 
           <h1 className="mt-8 max-w-3xl text-balance text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
             {header.title}{" "}
