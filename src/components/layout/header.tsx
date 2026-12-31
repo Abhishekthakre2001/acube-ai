@@ -20,6 +20,7 @@ import {
   Package,
   Factory,
   Briefcase,
+  PlaneTakeoff,
   BookOpen,
   FileText,
   Building2,
@@ -55,6 +56,12 @@ const aboutLinks = [
     href: "/about/Career",
     text: "Build the future with us",
     icon: Briefcase,
+  },
+  {
+    label: "Our Journey",
+    href: "/about/journey",
+    text: "Discover the story behind Acube AI",
+    icon: PlaneTakeoff,
   },
 ];
 
@@ -110,6 +117,12 @@ const insightsLinks = [
     label: "Case Studies",
     href: "/insights/case-studies",
     text: "Explore our successful projects",
+    icon: FileText,
+  },
+  {
+    label: "Events",
+    href: "/insights/events",
+    text: "Explore our latest events",
     icon: FileText,
   },
 ];
@@ -261,8 +274,8 @@ export default function Header() {
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
                   className={`flex items-center gap-1 rounded-full px-3.5 py-2 text-[13px] font-medium transition ${isActive(item.href)
-                      ? "bg-gradient-to-r from-gold to-gold-light text-on-gold"
-                      : "hover:bg-surface-secondary hover:text-accent"
+                    ? "bg-gradient-to-r from-gold to-gold-light text-on-gold"
+                    : "hover:bg-surface-secondary hover:text-accent"
                     }`}
                 >
                   {item.label}

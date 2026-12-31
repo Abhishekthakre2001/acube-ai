@@ -1,29 +1,32 @@
+
 import axiosInstance from "@/src/lib/axios";
 import type { EventRecord } from "@/src/types/events";
 
 export const eventsService = {
-  listEvents: async (): Promise<EventRecord[]> => {
-    const res = await axiosInstance.get<{ data: EventRecord[] }>("/events");
-    return res.data.data || [];
+  async listEvents(): Promise<EventRecord[]> {
+    const response = await axiosInstance.get("/events");
+    return response.data.data;
   },
 
-  createEvent: async (payload: FormData): Promise<EventRecord> => {
-    const res = await axiosInstance.post<{ data: EventRecord }>(
-      "/events",
-      payload
-    );
-    return res.data.data;
+  async createEvent(formData: FormData): Promise<EventRecord> {
+    const response = await axiosInstance.post("/events", formData);
+    return response.data.data;
   },
 
-  updateEvent: async (id: number, payload: FormData): Promise<EventRecord> => {
-    const res = await axiosInstance.put<{ data: EventRecord }>(
-      `/events/${id}`,
-      payload
-    );
-    return res.data.data;
+  async updateEvent(
+    id: number,
+    formData: FormData
+  ): Promise<EventRecord> {
+    const response = await axiosInstance.put(`/events/${id}`, formData);
+    return response.data.data;
   },
 
-  deleteEvent: async (id: number): Promise<void> => {
+  async deleteEvent(id: number): Promise<void> {
     await axiosInstance.delete(`/events/${id}`);
   },
+
+  async getEventById(id: number): Promise<EventRecord> {
+    const response = await axiosInstance.get(`/events/${id}`);
+    return response.data.data;
+},
 };

@@ -2,11 +2,24 @@
 
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { BookOpen, Users, Target, MessageSquareText, ShieldCheck, Sparkles, HeartHandshake, PartyPopper, Trophy, Gamepad2, Smile } from "lucide-react";
+import {
+    BookOpen,
+    Users,
+    Target,
+    MessageSquareText,
+    ShieldCheck,
+    Sparkles,
+    HeartHandshake,
+    PartyPopper,
+    Trophy,
+    Gamepad2,
+    Smile,
+    Images,
+} from "lucide-react";
 import Breadcrumb from "../../../src/components/ui/Breadcrumb"; // adjust if Breadcrumb lives elsewhere
 import Image from "next/image";
-import { eventsService } from "@/src/services/events.service";
-import type { EventRecord } from "@/src/types/events";
+import { galleryService } from "@/src/services/gallery.service";
+import type { GalleryItem } from "@/src/types/gallery";
 
 const HEX = "[clip-path:polygon(50%_0,100%_25%,100%_75%,50%_100%,0_75%,0_25%)]";
 const eyebrow = "flex items-center gap-3 text-sm font-bold uppercase text-accent";
@@ -78,19 +91,32 @@ const reveal = {
 };
 
 export default function LifeAtAcube() {
-    const [events, setEvents] = useState<EventRecord[]>([]);
+    const [gallery, setGallery] = useState<GalleryItem[]>([]);
 
     useEffect(() => {
-        eventsService.listEvents().then(setEvents).catch(() => {});
+        galleryService
+            .listGallery()
+            .then(setGallery)
+            .catch((error) => {
+                console.error("Failed to load gallery:", error);
+            });
     }, []);
 
-    const resolveEventImg = (url: string) => {
+    const resolveGalleryImg = (url: string) => {
+        if (!url) return "";
+
         if (url.startsWith("/uploads/")) {
-            const base = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api/v1").replace(/\/api\/v1\/?$/, "");
+            const base = (
+                process.env.NEXT_PUBLIC_API_URL ||
+                "http://localhost:5000/api/v1"
+            ).replace(/\/api\/v1\/?$/, "");
+
             return `${base}${url}`;
         }
+
         return url;
     };
+
     return (
         <>
             {/* <Breadcrumb items={[{ label: "Life at Acube AI", href: "/life-at-acube-ai" }]} className="m-8" /> */}
@@ -143,47 +169,112 @@ export default function LifeAtAcube() {
             </section>
 
             {/* Life in moments */}
+
+            {/* Life in moments */}
             <section className="section-padding" aria-labelledby="moments">
                 <div className="container-main">
                     <motion.div {...reveal} className="max-w-3xl">
-                        <p className={eyebrow}><span className="h-px w-10 bg-gold" /> Life in moments</p>
-                        <h2 id="moments" className={h2}>The people behind <span className="gradient-text">the possibilities</span></h2>
-                        <p className="mt-6 leading-8 text-muted">Learning, celebrations, shared traditions and time together beyond delivery all contribute to how our team connects and grows.</p>
+                        <p className={eyebrow}>
+                            <span className="h-px w-10 bg-gold" />
+                            Life in moments
+                        </p>
+
+                        <h2 id="moments" className={h2}>
+                            The people behind{" "}
+                            <span className="gradient-text">the possibilities</span>
+                        </h2>
+
+                        <p className="mt-6 leading-8 text-muted">
+                            Learning, celebrations, shared traditions and time together
+                            beyond delivery all contribute to how our team connects and grows.
+                        </p>
                     </motion.div>
 
                     <ul className="mt-12 grid auto-rows-[260px] gap-4 sm:grid-cols-2 lg:auto-rows-[230px] lg:grid-cols-4">
-                        {events.length > 0
-                            ? events.map((ev, i) => (
-                                <motion.li key={ev.id} {...reveal} transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
-                                    style={{ backgroundImage: `url('${resolveEventImg(ev.image_url)}')` }}
-                                    className={`group relative flex flex-col justify-end overflow-hidden rounded-3xl bg-cover bg-center p-6 text-white shadow-lg ${i === 0 ? "sm:col-span-2 lg:row-span-2" : ""}`}>
-                                    <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent transition-opacity group-hover:from-black/95" />
-                                    <span aria-hidden className="absolute inset-3 rounded-2xl border border-white/0 transition-colors duration-500 group-hover:border-gold/60" />
-                                    <span className={`btn-gold absolute left-5 top-5 flex h-12 w-11 items-center justify-center transition-transform duration-500 group-hover:scale-110 ${HEX}`}>
-                                        <i className={`bi ${ev.icon || "bi-calendar-event"} text-xl`} aria-hidden />
+                        {gallery.length > 0
+                            ? gallery.map((item, i) => (
+                                <motion.li
+                                    key={item.id}
+                                    {...reveal}
+                                    transition={{
+                                        duration: 0.5,
+                                        delay: (i % 3) * 0.08,
+                                    }}
+                                    style={{
+                                        backgroundImage: `url("${resolveGalleryImg(item.image_url)}")`,
+                                    }}
+                                    className={`group relative flex flex-col justify-end overflow-hidden rounded-3xl bg-cover bg-center p-6 text-white shadow-lg ${i === 0 ? "sm:col-span-2 lg:row-span-2" : ""
+                                        }`}
+                                >
+                                    <span
+                                        aria-hidden
+                                        className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent transition-opacity group-hover:from-black/95"
+                                    />
+
+                                    <span
+                                        aria-hidden
+                                        className="absolute inset-3 rounded-2xl border border-white/0 transition-colors duration-500 group-hover:border-gold/60"
+                                    />
+
+                                    <span
+                                        className={`btn-gold absolute left-5 top-5 flex h-12 w-11 items-center justify-center transition-transform duration-500 group-hover:scale-110 ${HEX}`}
+                                    >
+                                        <Images size={20} aria-hidden />
                                     </span>
+
                                     <span className="relative">
-                                        <span className="text-xs font-bold uppercase tracking-widest text-[#fbe85a]">{ev.title}</span>
-                                        <span className="mt-2 block text-lg font-bold leading-snug sm:text-xl">{ev.description}</span>
+                                        <span className="text-xs font-bold uppercase tracking-widest text-[#fbe85a]">
+                                            {item.title}
+                                        </span>
+
+                                        <span className="mt-2 block text-lg font-bold leading-snug sm:text-xl">
+                                            {item.short_description}
+                                        </span>
                                     </span>
                                 </motion.li>
                             ))
                             : moments.map(({ icon: Icon, tag, title, photo, span }, i) => (
-                                <motion.li key={tag} {...reveal} transition={{ duration: 0.5, delay: (i % 3) * 0.08 }}
+                                <motion.li
+                                    key={tag}
+                                    {...reveal}
+                                    transition={{
+                                        duration: 0.5,
+                                        delay: (i % 3) * 0.08,
+                                    }}
                                     style={photoStyle(photo)}
-                                    className={`group relative flex flex-col justify-end overflow-hidden rounded-3xl bg-cover bg-center p-6 text-white shadow-lg ${span}`}>
-                                    <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent transition-opacity group-hover:from-black/95" />
-                                    <span aria-hidden className="absolute inset-3 rounded-2xl border border-white/0 transition-colors duration-500 group-hover:border-gold/60" />
-                                    <span className={`btn-gold absolute left-5 top-5 flex h-12 w-11 items-center justify-center transition-transform duration-500 group-hover:scale-110 ${HEX}`}><Icon size={20} aria-hidden /></span>
+                                    className={`group relative flex flex-col justify-end overflow-hidden rounded-3xl bg-cover bg-center p-6 text-white shadow-lg ${span}`}
+                                >
+                                    <span
+                                        aria-hidden
+                                        className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent transition-opacity group-hover:from-black/95"
+                                    />
+
+                                    <span
+                                        aria-hidden
+                                        className="absolute inset-3 rounded-2xl border border-white/0 transition-colors duration-500 group-hover:border-gold/60"
+                                    />
+
+                                    <span
+                                        className={`btn-gold absolute left-5 top-5 flex h-12 w-11 items-center justify-center transition-transform duration-500 group-hover:scale-110 ${HEX}`}
+                                    >
+                                        <Icon size={20} aria-hidden />
+                                    </span>
+
                                     <span className="relative">
-                                        <span className="text-xs font-bold uppercase tracking-widest text-[#fbe85a]">{tag}</span>
-                                        <span className="mt-2 block text-xl font-bold leading-snug sm:text-2xl">{title}</span>
+                                        <span className="text-xs font-bold uppercase tracking-widest text-[#fbe85a]">
+                                            {tag}
+                                        </span>
+
+                                        <span className="mt-2 block text-xl font-bold leading-snug sm:text-2xl">
+                                            {title}
+                                        </span>
                                     </span>
                                 </motion.li>
                             ))}
                     </ul>
                 </div>
             </section>
+
         </>
     );
 }

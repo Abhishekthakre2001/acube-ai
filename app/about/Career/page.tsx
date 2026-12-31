@@ -83,25 +83,69 @@ export default function Careers() {
         };
     }, []);
 
+
     async function handleApplySubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
+
         if (!applyingJob?.id || applyLoading) return;
 
-        setApplyLoading(true);
-        setApplyMessage("");
         const form = e.currentTarget;
         const fd = new FormData(form);
 
+        setApplyMessage("");
+
+        // Verify CAPTCHA checkbox
+        if (fd.get("robotCheck") !== "verified") {
+            setApplyMessage("Please confirm that you are not a robot.");
+            return;
+        }
+
+        // Verify privacy consent
+        if (fd.get("consent") !== "accepted") {
+            setApplyMessage("Please accept the Privacy Policy before applying.");
+            return;
+        }
+
+        // Validate resume
+        const resume = fd.get("resume");
+
+        if (!(resume instanceof File) || resume.size === 0) {
+            setApplyMessage("Please upload your resume.");
+            return;
+        }
+
+        const allowedTypes = [
+            "application/pdf",
+            "application/msword",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        ];
+
+        if (!allowedTypes.includes(resume.type)) {
+            setApplyMessage("Please upload a PDF, DOC, or DOCX resume.");
+            return;
+        }
+
+        setApplyLoading(true);
+
         try {
             await jobsService.applyToJob(applyingJob.id, fd);
-            setApplyMessage("Application submitted successfully! Our team will review it soon.");
+
+            setApplyMessage(
+                "Application submitted successfully! Our team will review your profile."
+            );
+
             form.reset();
         } catch (err) {
-            setApplyMessage(err instanceof Error ? err.message : "Failed to submit application.");
+            setApplyMessage(
+                err instanceof Error
+                    ? err.message
+                    : "Failed to submit application. Please try again."
+            );
         } finally {
             setApplyLoading(false);
         }
     }
+
 
     const counts = {
         Open: jobs.filter((j) => !j.closed).length,
@@ -476,8 +520,8 @@ export default function Careers() {
 
             {/* Job Application Modal */}
             {applyingJob && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-                    <div className="relative w-full max-w-lg rounded-3xl border border-border bg-surface p-6 shadow-2xl sm:p-8">
+                <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/60 p-3 backdrop-blur-sm sm:items-center sm:p-4">
+                    <div className="relative my-auto max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-border bg-surface p-5 shadow-2xl sm:p-8">
                         <button
                             type="button"
                             onClick={() => setApplyingJob(null)}
@@ -492,13 +536,30 @@ export default function Careers() {
                             {applyingJob.team} · {applyingJob.type} · {applyingJob.place}
                         </p>
 
+
                         <form onSubmit={handleApplySubmit} className="mt-5 space-y-4">
+
+                            {/* Application warning */}
+                            <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4">
+                                <p className="text-sm font-bold text-amber-500">
+                                    Apply only when your profile matches the opening.
+                                </p>
+                                <p className="mt-2 text-xs leading-relaxed text-muted">
+                                    Applications that do not meet the requested role, experience or skill
+                                    requirements will be rejected during screening. Each candidate may apply
+                                    to only one opening, and the same email address cannot be used for
+                                    another application.
+                                </p>
+                            </div>
+
+                            {/* Personal details */}
                             <input
                                 name="applicant_name"
                                 required
                                 placeholder="Full Name *"
                                 className="w-full rounded-xl border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-gold"
                             />
+
                             <div className="grid gap-4 sm:grid-cols-2">
                                 <input
                                     name="applicant_email"
@@ -507,39 +568,157 @@ export default function Careers() {
                                     placeholder="Email Address *"
                                     className="w-full rounded-xl border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-gold"
                                 />
+
                                 <input
                                     name="applicant_phone"
+                                    type="tel"
                                     required
-                                    placeholder="Phone Number *"
+                                    placeholder="Mobile Number *"
                                     className="w-full rounded-xl border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-gold"
                                 />
                             </div>
+
+                            <input
+                                name="current_location"
+                                required
+                                placeholder="Current Location *"
+                                className="w-full rounded-xl border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-gold"
+                            />
+
+                            {/* Professional details */}
                             <div className="grid gap-4 sm:grid-cols-2">
                                 <input
                                     name="experience"
-                                    placeholder="Total Experience (e.g. 2 Years)"
+                                    required
+                                    placeholder="Total Experience (e.g. 2 Years) *"
                                     className="w-full rounded-xl border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-gold"
                                 />
+
+                                <input
+                                    name="current_organization"
+                                    placeholder="Current Organization"
+                                    className="w-full rounded-xl border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-gold"
+                                />
+
+                                <input
+                                    name="current_ctc"
+                                    placeholder="Current CTC"
+                                    className="w-full rounded-xl border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-gold"
+                                />
+
+                                <input
+                                    name="expected_ctc"
+                                    required
+                                    placeholder="Expected CTC *"
+                                    className="w-full rounded-xl border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-gold"
+                                />
+
+                                <input
+                                    name="notice_period"
+                                    required
+                                    placeholder="Notice Period *"
+                                    className="w-full rounded-xl border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-gold"
+                                />
+
+                                <input
+                                    name="linkedin_profile"
+                                    type="url"
+                                    placeholder="LinkedIn Profile URL"
+                                    className="w-full rounded-xl border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-gold"
+                                />
+                            </div>
+
+                            <input
+                                name="portfolio_url"
+                                type="url"
+                                placeholder="Portfolio / GitHub URL"
+                                className="w-full rounded-xl border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-gold"
+                            />
+
+                            {/* Cover note */}
+                            <textarea
+                                name="cover_note"
+                                rows={3}
+                                placeholder="Cover Note / Message"
+                                className="w-full rounded-xl border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-gold"
+                            />
+
+                            {/* Resume */}
+                            <div>
+                                <label className="mb-2 block text-xs font-medium">
+                                    Upload Resume (PDF, DOC, DOCX) *
+                                </label>
                                 <input
                                     type="file"
                                     name="resume"
                                     accept=".pdf,.doc,.docx"
                                     required
-                                    aria-label="Upload Resume (PDF, DOC, DOCX)"
+                                    aria-label="Upload Resume"
                                     className="w-full rounded-xl border border-border bg-transparent px-4 py-2.5 text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-gold/15 file:px-3 file:py-1 file:text-xs file:font-semibold file:text-accent outline-none focus:border-gold"
                                 />
                             </div>
-                            <textarea
-                                name="cover_note"
-                                rows={3}
-                                placeholder="Why are you a good fit for this role?"
-                                className="w-full rounded-xl border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-gold"
-                            />
+
+                            {/* I'm not a robot */}
+
+                            {/* Robot verification */}
+                            <label className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-border bg-surface-secondary p-4 transition hover:border-gold">
+                                <span className="flex items-center gap-3">
+                                    <input
+                                        type="checkbox"
+                                        name="robotCheck"
+                                        value="verified"
+                                        required
+                                        className="h-5 w-5 accent-gold"
+                                    />
+                                    <span className="text-sm font-medium">
+                                        I'm not a robot
+                                    </span>
+                                </span>
+
+                                <span className="text-center">
+                                    <span className="block text-xs font-bold tracking-wider text-accent">
+                                        ACUBE AI
+                                    </span>
+                                    <span className="block text-[10px] text-muted">
+                                        Security Check
+                                    </span>
+                                </span>
+                            </label>
+
+
+                            {/* Privacy consent */}
+
+                            {/* Privacy consent */}
+                            <label className="flex cursor-pointer items-start gap-2 text-xs leading-relaxed text-muted">
+                                <input
+                                    type="checkbox"
+                                    name="consent"
+                                    value="accepted"
+                                    required
+                                    className="mt-0.5 h-4 w-4 shrink-0 accent-gold"
+                                />
+
+                                <span>
+                                    I agree that Acube AI / Web Beta Pvt Ltd may use the information
+                                    submitted for recruitment purposes, as described in the{" "}
+                                    <a
+                                        href="/privacy-policy"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="font-semibold text-gold underline underline-offset-2"
+                                    >
+                                        Privacy Policy
+                                    </a>.
+                                    *
+                                </span>
+                            </label>
+
 
                             {applyMessage && (
                                 <p className="text-sm font-medium text-accent">{applyMessage}</p>
                             )}
 
+                            {/* Buttons */}
                             <div className="flex justify-end gap-3 pt-2">
                                 <button
                                     type="button"
@@ -548,6 +727,7 @@ export default function Careers() {
                                 >
                                     Cancel
                                 </button>
+
                                 <button
                                     type="submit"
                                     disabled={applyLoading}
@@ -557,6 +737,7 @@ export default function Careers() {
                                 </button>
                             </div>
                         </form>
+
                     </div>
                 </div>
             )}

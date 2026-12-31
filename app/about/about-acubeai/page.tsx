@@ -226,7 +226,7 @@ export default function About() {
 
 
             {/* Journey */}
-            <section className="section-padding overflow-x-clip" aria-labelledby="journey">
+            {/* <section className="section-padding overflow-x-clip" aria-labelledby="journey">
                 <div className="container-main">
                     <motion.div {...reveal} className="mx-auto max-w-3xl text-center">
                         <p className={`${eyebrow} justify-center`}>Milestones</p>
@@ -251,7 +251,7 @@ export default function About() {
                         ))}
                     </ol>
                 </div>
-            </section>
+            </section> */}
         </>
     );
 }

@@ -17,7 +17,7 @@ const expertise = [
     text: "Private, grounded and useful AI across enterprise knowledge, language and computer vision.",
     tags: ["Generative AI", "Agentic AI", "Enterprise RAG"],
     cta: "Explore AI Services",
-    href: "/solution-ai",
+    href: "/services#artificial-intelligence",
     icon: BrainCircuit,
   },
   {
@@ -26,7 +26,7 @@ const expertise = [
     text: "A trusted data foundation and performance intelligence for every decision layer.",
     tags: ["Power BI", "Data Engineering", "Predictive Analytics"],
     cta: "Explore Analytics Services",
-    href: "/solution-analytics",
+    href: "/services#analytics",
     icon: ChartNoAxesCombined,
   },
   {
@@ -35,7 +35,7 @@ const expertise = [
     text: "Connected workflows that remove delays and improve process consistency.",
     tags: ["Process Automation", "Document AI", "Power Platform"],
     cta: "Explore Automation Services",
-    href: "/solution-automation",
+    href: "/services#automation",
     icon: Workflow,
   },
   {
@@ -44,7 +44,7 @@ const expertise = [
     text: "Modern web, mobile and enterprise products that connect users, data and core systems.",
     tags: ["Web Applications", "PHP & Laravel", "Flutter", "AI Products"],
     cta: "Explore Product Engineering",
-    href: "/solution-product-engineering",
+    href: "/services#product-engineering",
     icon: Boxes,
   },
 ];

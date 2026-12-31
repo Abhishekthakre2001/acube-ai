@@ -13,7 +13,7 @@ const columns: { title: string; links: Item[] }[] = [
   {
     title: "Company",
     links: [
-      ["About Acube AI", "/about"], ["Life at Acube AI", "/life-at-acube-ai"], ["Careers", "/careers"],
+      ["About Acube AI", "/about"], ["Life at Acube AI", "/about/life-at-acube-ai"], ["Careers", "/about/Career"],
       ["Talent Augmentation", "/staffing"], ["Contact", "/contact"],
     ],
   },

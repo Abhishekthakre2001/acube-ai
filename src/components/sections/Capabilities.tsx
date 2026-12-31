@@ -96,7 +96,7 @@ export default function Capabilities() {
         </div>
 
         {/* Tab bar stays under the header while the sections scroll */}
-        <nav aria-label="Capabilities" className="sticky top-[76px] z-30 mt-10 flex justify-center">
+        <nav aria-label="Capabilities" className="sticky top-[95px] z-30 mt-10 flex justify-center">
           <div ref={tabs} className="flex max-w-full gap-1 overflow-x-auto rounded-full border border-border bg-surface/85 p-1.5 shadow-xl shadow-black/10 backdrop-blur-xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {capabilities.map(({ id, name, icon: Icon }, i) => (
               <Link
