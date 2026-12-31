@@ -70,8 +70,8 @@ export default function EnquiryForm({ service }: { service: string }) {
           role="status"
           aria-live="polite"
           className={`fixed right-5 top-24 z-50 flex max-w-sm items-center gap-3 rounded-2xl border px-4 py-3 text-sm font-semibold shadow-xl backdrop-blur-md ${message.startsWith("Thank you")
-              ? "border-emerald-500/40 bg-emerald-950/90 text-emerald-100"
-              : "border-red-500/40 bg-red-950/90 text-red-100"
+            ? "border-emerald-500/40 bg-emerald-950/90 text-emerald-100"
+            : "border-red-500/40 bg-red-950/90 text-red-100"
             }`}
         >
           <span>{message}</span>
@@ -105,7 +105,8 @@ export default function EnquiryForm({ service }: { service: string }) {
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block text-xs font-medium">
             Name *
-            <input name="name" type="text" autoComplete="name" required className={input} />
+            <input name="name" type="text" autoComplete="name" required className={input} pattern="[A-Za-z ]+"
+              title="Only alphabetic characters and spaces are allowed." />
           </label>
 
           <label className="block text-xs font-medium">
@@ -115,12 +116,19 @@ export default function EnquiryForm({ service }: { service: string }) {
 
           <label className="block text-xs font-medium">
             Contact No. *
-            <input name="contact" type="tel" autoComplete="tel" required className={input} />
+            <input name="contact" type="tel" autoComplete="tel" required
+              pattern="[0-9]{10}"
+              minLength={10}
+              maxLength={10}
+              inputMode="numeric"
+              title="Please enter exactly 10 digits." className={input} />
           </label>
 
           <label className="block text-xs font-medium">
             City *
-            <input name="city" type="text" autoComplete="address-level2" required className={input} />
+            <input name="city" type="text" autoComplete="address-level2" required
+              pattern="[A-Za-z ]+"
+              title="Only alphabetic characters and spaces are allowed." className={input} />
           </label>
         </div>
 

@@ -557,6 +557,8 @@ export default function Careers() {
                                 name="applicant_name"
                                 required
                                 placeholder="Full Name *"
+                                pattern="[A-Za-z ]+"
+                                title="Only alphabetic characters and spaces are allowed."
                                 className="w-full rounded-xl border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-gold"
                             />
 
@@ -573,6 +575,11 @@ export default function Careers() {
                                     name="applicant_phone"
                                     type="tel"
                                     required
+                                    pattern="[0-9]{10}"
+                                    minLength={10}
+                                    maxLength={10}
+                                    inputMode="numeric"
+                                    title="Please enter exactly 10 digits."
                                     placeholder="Mobile Number *"
                                     className="w-full rounded-xl border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-gold"
                                 />
@@ -589,6 +596,11 @@ export default function Careers() {
                             <div className="grid gap-4 sm:grid-cols-2">
                                 <input
                                     name="experience"
+                                    pattern="[0-9]"
+                                    minLength={1}
+                                    maxLength={2}
+                                    inputMode="numeric"
+                                    title="Please enter digits."
                                     required
                                     placeholder="Total Experience (e.g. 2 Years) *"
                                     className="w-full rounded-xl border border-border bg-transparent px-4 py-3 text-sm outline-none focus:border-gold"
